@@ -238,8 +238,12 @@
           .map(function (programme) {
             var start = new Date(programme.startsAt).getTime();
             var end = new Date(programme.endsAt).getTime();
-            var left = ((start - win.start.getTime()) / 60000) * scale;
-            var blockWidth = Math.max(30, ((end - start) / 60000) * scale - 4);
+            /* A programme already in progress when the window opens is drawn
+               from the window's left edge, never from behind the channel
+               column, so no cell is half hidden. */
+            var left = Math.max(0, ((start - win.start.getTime()) / 60000) * scale);
+            var right = ((end - win.start.getTime()) / 60000) * scale;
+            var blockWidth = Math.max(30, right - left - 4);
             var isNow = start <= win.now.getTime() && end > win.now.getTime();
             var isPast = end <= win.now.getTime();
             return (

@@ -93,6 +93,25 @@
 
     scrollTo: function (el) {
       if (!el || !el.scrollIntoView) return;
+
+      /* Inside the guide the sticky channel column sits on top of the
+         scroller, so the browser's own "nearest" scroll can leave the focused
+         programme half hidden behind it. Scroll by hand, keeping that width
+         clear on the left. */
+      var scroller = el.closest ? el.closest(".epg-scroll") : null;
+      if (scroller) {
+        var column = scroller.querySelector(".epg-channel");
+        var inset = column ? column.getBoundingClientRect().width : 0;
+        var box = scroller.getBoundingClientRect();
+        var rect = el.getBoundingClientRect();
+        if (rect.left < box.left + inset) {
+          scroller.scrollLeft += rect.left - (box.left + inset) - 8;
+        } else if (rect.right > box.right - 8) {
+          scroller.scrollLeft += rect.right - (box.right - 8);
+        }
+        return;
+      }
+
       var reduce = global.matchMedia && global.matchMedia("(prefers-reduced-motion: reduce)").matches;
       try {
         el.scrollIntoView({

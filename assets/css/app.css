@@ -883,7 +883,7 @@ svg {
   display: flex;
   position: sticky;
   top: 0;
-  z-index: 4;
+  z-index: 6;
   background: var(--surface-2);
   border-bottom: 1px solid var(--line);
 }
@@ -893,7 +893,7 @@ svg {
   flex: none;
   position: sticky;
   left: 0;
-  z-index: 5;
+  z-index: 9;
   background: var(--surface-2);
   padding: 0.7rem 0.9rem;
   font-size: 0.75rem;
@@ -940,7 +940,7 @@ svg {
   border-right: 1px solid var(--line);
   position: sticky;
   left: 0;
-  z-index: 3;
+  z-index: 8;
   min-width: 0;
 }
 
@@ -1015,7 +1015,7 @@ svg {
   color: #0a0d13;
   transform: scale(1.03);
   box-shadow: 0 0.8rem 1.8rem rgba(0, 0, 0, 0.5);
-  z-index: 3;
+  z-index: 4;
 }
 
 .epg-program.is-focused .p-time {

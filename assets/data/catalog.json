@@ -153,8 +153,8 @@
       "language": "en",
       "enabled": true,
       "description": {
-        "en": "Short films and idents on a loop.",
-        "ar": "أفلام قصيرة وفواصل على مدار اليوم."
+        "en": "Short films, shown in long strands through the day.",
+        "ar": "أفلام قصيرة تُعرض في فترات طويلة على مدار اليوم."
       },
       "stream": {
         "hls": "https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/master.m3u8"
@@ -239,10 +239,11 @@
           "en": "Tears of Steel",
           "ar": "دموع من فولاذ"
         },
-        "minutes": 13,
+        "minutes": 120,
+        "rating": "12+",
         "desc": {
-          "en": "Sci-fi short from the Blender Foundation.",
-          "ar": "فيلم خيال علمي قصير من مؤسسة بلندر."
+          "en": "Blender's open sci-fi short, in Amsterdam.",
+          "ar": "فيلم خيال علمي قصير من بلندر في أمستردام."
         }
       },
       {
@@ -250,7 +251,8 @@
           "en": "Intermission",
           "ar": "فاصل"
         },
-        "minutes": 2,
+        "minutes": 5,
+        "rating": "PG",
         "desc": {
           "en": "A short break between films.",
           "ar": "استراحة قصيرة بين الأفلام."
@@ -261,10 +263,11 @@
           "en": "Big Buck Bunny",
           "ar": "الأرنب الكبير"
         },
-        "minutes": 11,
+        "minutes": 105,
+        "rating": "G",
         "desc": {
-          "en": "Animation, 2008.",
-          "ar": "رسوم متحركة، ٢٠٠٨."
+          "en": "Blender's open animation short, 2008.",
+          "ar": "فيلم رسوم متحركة مفتوح من بلندر، ٢٠٠٨."
         }
       },
       {
@@ -272,10 +275,95 @@
           "en": "Coming up",
           "ar": "التالي"
         },
-        "minutes": 2,
+        "minutes": 5,
+        "rating": "PG",
         "desc": {
           "en": "What is on next.",
           "ar": "ما يُعرض بعد قليل."
+        }
+      },
+      {
+        "title": {
+          "en": "BipBop",
+          "ar": "بيب بوب"
+        },
+        "minutes": 120,
+        "rating": "G",
+        "desc": {
+          "en": "Apple's sample reel for HTTP Live Streaming.",
+          "ar": "شريط عيّنة من آبل لتقنية البث المباشر."
+        }
+      },
+      {
+        "title": {
+          "en": "Station ident",
+          "ar": "فاصل القناة"
+        },
+        "minutes": 5,
+        "rating": "PG",
+        "desc": {
+          "en": "A minute of the channel's own.",
+          "ar": "دقيقة من إنتاج القناة."
+        }
+      },
+      {
+        "title": {
+          "en": "Tears of Steel",
+          "ar": "دموع من فولاذ"
+        },
+        "minutes": 115,
+        "rating": "12+",
+        "desc": {
+          "en": "Blender's open sci-fi short, in Amsterdam.",
+          "ar": "فيلم خيال علمي قصير من بلندر في أمستردام."
+        }
+      },
+      {
+        "title": {
+          "en": "Intermission",
+          "ar": "فاصل"
+        },
+        "minutes": 5,
+        "rating": "PG",
+        "desc": {
+          "en": "A short break between films.",
+          "ar": "استراحة قصيرة بين الأفلام."
+        }
+      },
+      {
+        "title": {
+          "en": "Big Buck Bunny",
+          "ar": "الأرنب الكبير"
+        },
+        "minutes": 120,
+        "rating": "G",
+        "desc": {
+          "en": "Blender's open animation short, 2008.",
+          "ar": "فيلم رسوم متحركة مفتوح من بلندر، ٢٠٠٨."
+        }
+      },
+      {
+        "title": {
+          "en": "Coming up",
+          "ar": "التالي"
+        },
+        "minutes": 5,
+        "rating": "PG",
+        "desc": {
+          "en": "What is on next.",
+          "ar": "ما يُعرض بعد قليل."
+        }
+      },
+      {
+        "title": {
+          "en": "BipBop",
+          "ar": "بيب بوب"
+        },
+        "minutes": 115,
+        "rating": "G",
+        "desc": {
+          "en": "Apple's sample reel for HTTP Live Streaming.",
+          "ar": "شريط عيّنة من آبل لتقنية البث المباشر."
         }
       }
     ],
@@ -285,10 +373,11 @@
           "en": "Big Buck Bunny",
           "ar": "الأرنب الكبير"
         },
-        "minutes": 11,
+        "minutes": 115,
+        "rating": "G",
         "desc": {
-          "en": "Blender's first open film.",
-          "ar": "أول أفلام بلندر المفتوحة."
+          "en": "Blender's open animation short, 2008.",
+          "ar": "فيلم رسوم متحركة مفتوح من بلندر، ٢٠٠٨."
         }
       },
       {
@@ -296,7 +385,8 @@
           "en": "Station ident",
           "ar": "فاصل القناة"
         },
-        "minutes": 1,
+        "minutes": 5,
+        "rating": "PG",
         "desc": {
           "en": "A minute of the channel's own.",
           "ar": "دقيقة من إنتاج القناة."
@@ -307,10 +397,11 @@
           "en": "BipBop",
           "ar": "بيب بوب"
         },
-        "minutes": 10,
+        "minutes": 110,
+        "rating": "G",
         "desc": {
-          "en": "A test reel, shown as animation.",
-          "ar": "شريط اختبار يُعرض كرسوم متحركة."
+          "en": "Apple's sample reel for HTTP Live Streaming.",
+          "ar": "شريط عيّنة من آبل لتقنية البث المباشر."
         }
       },
       {
@@ -318,10 +409,95 @@
           "en": "Intermission",
           "ar": "فاصل"
         },
-        "minutes": 2,
+        "minutes": 5,
+        "rating": "PG",
         "desc": {
-          "en": "Back in a moment.",
-          "ar": "نعود بعد قليل."
+          "en": "A short break between films.",
+          "ar": "استراحة قصيرة بين الأفلام."
+        }
+      },
+      {
+        "title": {
+          "en": "Tears of Steel",
+          "ar": "دموع من فولاذ"
+        },
+        "minutes": 120,
+        "rating": "12+",
+        "desc": {
+          "en": "Blender's open sci-fi short, in Amsterdam.",
+          "ar": "فيلم خيال علمي قصير من بلندر في أمستردام."
+        }
+      },
+      {
+        "title": {
+          "en": "Coming up",
+          "ar": "التالي"
+        },
+        "minutes": 5,
+        "rating": "PG",
+        "desc": {
+          "en": "What is on next.",
+          "ar": "ما يُعرض بعد قليل."
+        }
+      },
+      {
+        "title": {
+          "en": "Big Buck Bunny",
+          "ar": "الأرنب الكبير"
+        },
+        "minutes": 110,
+        "rating": "G",
+        "desc": {
+          "en": "Blender's open animation short, 2008.",
+          "ar": "فيلم رسوم متحركة مفتوح من بلندر، ٢٠٠٨."
+        }
+      },
+      {
+        "title": {
+          "en": "Station ident",
+          "ar": "فاصل القناة"
+        },
+        "minutes": 5,
+        "rating": "PG",
+        "desc": {
+          "en": "A minute of the channel's own.",
+          "ar": "دقيقة من إنتاج القناة."
+        }
+      },
+      {
+        "title": {
+          "en": "BipBop",
+          "ar": "بيب بوب"
+        },
+        "minutes": 120,
+        "rating": "G",
+        "desc": {
+          "en": "Apple's sample reel for HTTP Live Streaming.",
+          "ar": "شريط عيّنة من آبل لتقنية البث المباشر."
+        }
+      },
+      {
+        "title": {
+          "en": "Intermission",
+          "ar": "فاصل"
+        },
+        "minutes": 5,
+        "rating": "PG",
+        "desc": {
+          "en": "A short break between films.",
+          "ar": "استراحة قصيرة بين الأفلام."
+        }
+      },
+      {
+        "title": {
+          "en": "Tears of Steel",
+          "ar": "دموع من فولاذ"
+        },
+        "minutes": 120,
+        "rating": "12+",
+        "desc": {
+          "en": "Blender's open sci-fi short, in Amsterdam.",
+          "ar": "فيلم خيال علمي قصير من بلندر في أمستردام."
         }
       }
     ],
@@ -331,10 +507,11 @@
           "en": "Tears of Steel",
           "ar": "دموع من فولاذ"
         },
-        "minutes": 13,
+        "minutes": 120,
+        "rating": "12+",
         "desc": {
-          "en": "With subtitles, as broadcast.",
-          "ar": "مع ترجمة، كما يُبث."
+          "en": "Blender's open sci-fi short, in Amsterdam.",
+          "ar": "فيلم خيال علمي قصير من بلندر في أمستردام."
         }
       },
       {
@@ -342,7 +519,80 @@
           "en": "Behind the frame",
           "ar": "خلف الكادر"
         },
-        "minutes": 3,
+        "minutes": 5,
+        "rating": "PG",
+        "desc": {
+          "en": "Notes on how the short was made.",
+          "ar": "ملاحظات عن صناعة الفيلم."
+        }
+      },
+      {
+        "title": {
+          "en": "BipBop",
+          "ar": "بيب بوب"
+        },
+        "minutes": 115,
+        "rating": "G",
+        "desc": {
+          "en": "Apple's sample reel for HTTP Live Streaming.",
+          "ar": "شريط عيّنة من آبل لتقنية البث المباشر."
+        }
+      },
+      {
+        "title": {
+          "en": "Coming up",
+          "ar": "التالي"
+        },
+        "minutes": 5,
+        "rating": "PG",
+        "desc": {
+          "en": "What is on next.",
+          "ar": "ما يُعرض بعد قليل."
+        }
+      },
+      {
+        "title": {
+          "en": "Tears of Steel",
+          "ar": "دموع من فولاذ"
+        },
+        "minutes": 110,
+        "rating": "12+",
+        "desc": {
+          "en": "Blender's open sci-fi short, in Amsterdam.",
+          "ar": "فيلم خيال علمي قصير من بلندر في أمستردام."
+        }
+      },
+      {
+        "title": {
+          "en": "Station ident",
+          "ar": "فاصل القناة"
+        },
+        "minutes": 5,
+        "rating": "PG",
+        "desc": {
+          "en": "A minute of the channel's own.",
+          "ar": "دقيقة من إنتاج القناة."
+        }
+      },
+      {
+        "title": {
+          "en": "Big Buck Bunny",
+          "ar": "الأرنب الكبير"
+        },
+        "minutes": 115,
+        "rating": "G",
+        "desc": {
+          "en": "Blender's open animation short, 2008.",
+          "ar": "فيلم رسوم متحركة مفتوح من بلندر، ٢٠٠٨."
+        }
+      },
+      {
+        "title": {
+          "en": "Behind the frame",
+          "ar": "خلف الكادر"
+        },
+        "minutes": 5,
+        "rating": "PG",
         "desc": {
           "en": "Notes on how the short was made.",
           "ar": "ملاحظات عن صناعة الفيلم."
@@ -353,10 +603,11 @@
           "en": "Tears of Steel",
           "ar": "دموع من فولاذ"
         },
-        "minutes": 13,
+        "minutes": 120,
+        "rating": "12+",
         "desc": {
-          "en": "Second showing of the evening.",
-          "ar": "العرض الثاني هذا المساء."
+          "en": "Blender's open sci-fi short, in Amsterdam.",
+          "ar": "فيلم خيال علمي قصير من بلندر في أمستردام."
         }
       },
       {
@@ -364,34 +615,11 @@
           "en": "Coming up",
           "ar": "التالي"
         },
-        "minutes": 2,
+        "minutes": 5,
+        "rating": "PG",
         "desc": {
           "en": "What is on next.",
           "ar": "ما يُعرض بعد قليل."
-        }
-      }
-    ],
-    "ch-104": [
-      {
-        "title": {
-          "en": "Tears of Steel",
-          "ar": "دموع من فولاذ"
-        },
-        "minutes": 13,
-        "desc": {
-          "en": "The restored presentation.",
-          "ar": "النسخة المرممة."
-        }
-      },
-      {
-        "title": {
-          "en": "Projectionist's notes",
-          "ar": "ملاحظات عامل العرض"
-        },
-        "minutes": 4,
-        "desc": {
-          "en": "On the print and the sound.",
-          "ar": "عن النسخة والصوت."
         }
       },
       {
@@ -399,10 +627,49 @@
           "en": "Big Buck Bunny",
           "ar": "الأرنب الكبير"
         },
-        "minutes": 11,
+        "minutes": 115,
+        "rating": "G",
         "desc": {
-          "en": "Animation, 2008.",
-          "ar": "رسوم متحركة، ٢٠٠٨."
+          "en": "Blender's open animation short, 2008.",
+          "ar": "فيلم رسوم متحركة مفتوح من بلندر، ٢٠٠٨."
+        }
+      }
+    ],
+    "ch-104": [
+      {
+        "title": {
+          "en": "Big Buck Bunny",
+          "ar": "الأرنب الكبير"
+        },
+        "minutes": 110,
+        "rating": "G",
+        "desc": {
+          "en": "Blender's open animation short, 2008.",
+          "ar": "فيلم رسوم متحركة مفتوح من بلندر، ٢٠٠٨."
+        }
+      },
+      {
+        "title": {
+          "en": "Projectionist's notes",
+          "ar": "ملاحظات عامل العرض"
+        },
+        "minutes": 5,
+        "rating": "PG",
+        "desc": {
+          "en": "On the print and the sound.",
+          "ar": "عن النسخة والصوت."
+        }
+      },
+      {
+        "title": {
+          "en": "Tears of Steel",
+          "ar": "دموع من فولاذ"
+        },
+        "minutes": 120,
+        "rating": "12+",
+        "desc": {
+          "en": "Blender's open sci-fi short, in Amsterdam.",
+          "ar": "فيلم خيال علمي قصير من بلندر في أمستردام."
         }
       },
       {
@@ -410,10 +677,95 @@
           "en": "Intermission",
           "ar": "فاصل"
         },
-        "minutes": 2,
+        "minutes": 5,
+        "rating": "PG",
         "desc": {
-          "en": "A short break.",
-          "ar": "استراحة قصيرة."
+          "en": "A short break between films.",
+          "ar": "استراحة قصيرة بين الأفلام."
+        }
+      },
+      {
+        "title": {
+          "en": "BipBop",
+          "ar": "بيب بوب"
+        },
+        "minutes": 115,
+        "rating": "G",
+        "desc": {
+          "en": "Apple's sample reel for HTTP Live Streaming.",
+          "ar": "شريط عيّنة من آبل لتقنية البث المباشر."
+        }
+      },
+      {
+        "title": {
+          "en": "Coming up",
+          "ar": "التالي"
+        },
+        "minutes": 5,
+        "rating": "PG",
+        "desc": {
+          "en": "What is on next.",
+          "ar": "ما يُعرض بعد قليل."
+        }
+      },
+      {
+        "title": {
+          "en": "Big Buck Bunny",
+          "ar": "الأرنب الكبير"
+        },
+        "minutes": 115,
+        "rating": "G",
+        "desc": {
+          "en": "Blender's open animation short, 2008.",
+          "ar": "فيلم رسوم متحركة مفتوح من بلندر، ٢٠٠٨."
+        }
+      },
+      {
+        "title": {
+          "en": "Projectionist's notes",
+          "ar": "ملاحظات عامل العرض"
+        },
+        "minutes": 5,
+        "rating": "PG",
+        "desc": {
+          "en": "On the print and the sound.",
+          "ar": "عن النسخة والصوت."
+        }
+      },
+      {
+        "title": {
+          "en": "Tears of Steel",
+          "ar": "دموع من فولاذ"
+        },
+        "minutes": 120,
+        "rating": "12+",
+        "desc": {
+          "en": "Blender's open sci-fi short, in Amsterdam.",
+          "ar": "فيلم خيال علمي قصير من بلندر في أمستردام."
+        }
+      },
+      {
+        "title": {
+          "en": "Intermission",
+          "ar": "فاصل"
+        },
+        "minutes": 5,
+        "rating": "PG",
+        "desc": {
+          "en": "A short break between films.",
+          "ar": "استراحة قصيرة بين الأفلام."
+        }
+      },
+      {
+        "title": {
+          "en": "BipBop",
+          "ar": "بيب بوب"
+        },
+        "minutes": 115,
+        "rating": "G",
+        "desc": {
+          "en": "Apple's sample reel for HTTP Live Streaming.",
+          "ar": "شريط عيّنة من آبل لتقنية البث المباشر."
         }
       }
     ],
@@ -423,21 +775,11 @@
           "en": "BipBop",
           "ar": "بيب بوب"
         },
-        "minutes": 10,
+        "minutes": 120,
+        "rating": "G",
         "desc": {
-          "en": "A test reel for the whole room.",
-          "ar": "شريط اختبار للجميع."
-        }
-      },
-      {
-        "title": {
-          "en": "Big Buck Bunny",
-          "ar": "الأرنب الكبير"
-        },
-        "minutes": 11,
-        "desc": {
-          "en": "Sunny, wordless animation.",
-          "ar": "رسوم متحركة مشمسة بلا حوار."
+          "en": "Apple's sample reel for HTTP Live Streaming.",
+          "ar": "شريط عيّنة من آبل لتقنية البث المباشر."
         }
       },
       {
@@ -445,7 +787,8 @@
           "en": "Station ident",
           "ar": "فاصل القناة"
         },
-        "minutes": 1,
+        "minutes": 5,
+        "rating": "PG",
         "desc": {
           "en": "A minute of the channel's own.",
           "ar": "دقيقة من إنتاج القناة."
@@ -453,48 +796,38 @@
       },
       {
         "title": {
+          "en": "Big Buck Bunny",
+          "ar": "الأرنب الكبير"
+        },
+        "minutes": 110,
+        "rating": "G",
+        "desc": {
+          "en": "Blender's open animation short, 2008.",
+          "ar": "فيلم رسوم متحركة مفتوح من بلندر، ٢٠٠٨."
+        }
+      },
+      {
+        "title": {
           "en": "Coming up",
           "ar": "التالي"
         },
-        "minutes": 2,
+        "minutes": 5,
+        "rating": "PG",
         "desc": {
           "en": "What is on next.",
           "ar": "ما يُعرض بعد قليل."
         }
-      }
-    ],
-    "ch-106": [
-      {
-        "title": {
-          "en": "Short film: Tears of Steel",
-          "ar": "فيلم قصير: دموع من فولاذ"
-        },
-        "minutes": 13,
-        "desc": {
-          "en": "The short, uncut.",
-          "ar": "الفيلم كاملاً."
-        }
       },
       {
         "title": {
-          "en": "Ident",
-          "ar": "فاصل"
+          "en": "BipBop",
+          "ar": "بيب بوب"
         },
-        "minutes": 1,
+        "minutes": 115,
+        "rating": "G",
         "desc": {
-          "en": "Thirty seconds of the channel.",
-          "ar": "ثلاثون ثانية للقناة."
-        }
-      },
-      {
-        "title": {
-          "en": "Short film: Big Buck Bunny",
-          "ar": "فيلم قصير: الأرنب الكبير"
-        },
-        "minutes": 11,
-        "desc": {
-          "en": "The short, uncut.",
-          "ar": "الفيلم كاملاً."
+          "en": "Apple's sample reel for HTTP Live Streaming.",
+          "ar": "شريط عيّنة من آبل لتقنية البث المباشر."
         }
       },
       {
@@ -502,10 +835,205 @@
           "en": "Intermission",
           "ar": "فاصل"
         },
-        "minutes": 2,
+        "minutes": 5,
+        "rating": "PG",
         "desc": {
-          "en": "Back in a moment.",
-          "ar": "نعود بعد قليل."
+          "en": "A short break between films.",
+          "ar": "استراحة قصيرة بين الأفلام."
+        }
+      },
+      {
+        "title": {
+          "en": "Tears of Steel",
+          "ar": "دموع من فولاذ"
+        },
+        "minutes": 115,
+        "rating": "12+",
+        "desc": {
+          "en": "Blender's open sci-fi short, in Amsterdam.",
+          "ar": "فيلم خيال علمي قصير من بلندر في أمستردام."
+        }
+      },
+      {
+        "title": {
+          "en": "Station ident",
+          "ar": "فاصل القناة"
+        },
+        "minutes": 5,
+        "rating": "PG",
+        "desc": {
+          "en": "A minute of the channel's own.",
+          "ar": "دقيقة من إنتاج القناة."
+        }
+      },
+      {
+        "title": {
+          "en": "Big Buck Bunny",
+          "ar": "الأرنب الكبير"
+        },
+        "minutes": 120,
+        "rating": "G",
+        "desc": {
+          "en": "Blender's open animation short, 2008.",
+          "ar": "فيلم رسوم متحركة مفتوح من بلندر، ٢٠٠٨."
+        }
+      },
+      {
+        "title": {
+          "en": "Coming up",
+          "ar": "التالي"
+        },
+        "minutes": 5,
+        "rating": "PG",
+        "desc": {
+          "en": "What is on next.",
+          "ar": "ما يُعرض بعد قليل."
+        }
+      },
+      {
+        "title": {
+          "en": "BipBop",
+          "ar": "بيب بوب"
+        },
+        "minutes": 115,
+        "rating": "G",
+        "desc": {
+          "en": "Apple's sample reel for HTTP Live Streaming.",
+          "ar": "شريط عيّنة من آبل لتقنية البث المباشر."
+        }
+      }
+    ],
+    "ch-106": [
+      {
+        "title": {
+          "en": "Tears of Steel",
+          "ar": "دموع من فولاذ"
+        },
+        "minutes": 115,
+        "rating": "12+",
+        "desc": {
+          "en": "Blender's open sci-fi short, in Amsterdam.",
+          "ar": "فيلم خيال علمي قصير من بلندر في أمستردام."
+        }
+      },
+      {
+        "title": {
+          "en": "Station ident",
+          "ar": "فاصل القناة"
+        },
+        "minutes": 5,
+        "rating": "PG",
+        "desc": {
+          "en": "A minute of the channel's own.",
+          "ar": "دقيقة من إنتاج القناة."
+        }
+      },
+      {
+        "title": {
+          "en": "Big Buck Bunny",
+          "ar": "الأرنب الكبير"
+        },
+        "minutes": 120,
+        "rating": "G",
+        "desc": {
+          "en": "Blender's open animation short, 2008.",
+          "ar": "فيلم رسوم متحركة مفتوح من بلندر، ٢٠٠٨."
+        }
+      },
+      {
+        "title": {
+          "en": "Intermission",
+          "ar": "فاصل"
+        },
+        "minutes": 5,
+        "rating": "PG",
+        "desc": {
+          "en": "A short break between films.",
+          "ar": "استراحة قصيرة بين الأفلام."
+        }
+      },
+      {
+        "title": {
+          "en": "BipBop",
+          "ar": "بيب بوب"
+        },
+        "minutes": 110,
+        "rating": "G",
+        "desc": {
+          "en": "Apple's sample reel for HTTP Live Streaming.",
+          "ar": "شريط عيّنة من آبل لتقنية البث المباشر."
+        }
+      },
+      {
+        "title": {
+          "en": "Coming up",
+          "ar": "التالي"
+        },
+        "minutes": 5,
+        "rating": "PG",
+        "desc": {
+          "en": "What is on next.",
+          "ar": "ما يُعرض بعد قليل."
+        }
+      },
+      {
+        "title": {
+          "en": "Tears of Steel",
+          "ar": "دموع من فولاذ"
+        },
+        "minutes": 120,
+        "rating": "12+",
+        "desc": {
+          "en": "Blender's open sci-fi short, in Amsterdam.",
+          "ar": "فيلم خيال علمي قصير من بلندر في أمستردام."
+        }
+      },
+      {
+        "title": {
+          "en": "Station ident",
+          "ar": "فاصل القناة"
+        },
+        "minutes": 5,
+        "rating": "PG",
+        "desc": {
+          "en": "A minute of the channel's own.",
+          "ar": "دقيقة من إنتاج القناة."
+        }
+      },
+      {
+        "title": {
+          "en": "Big Buck Bunny",
+          "ar": "الأرنب الكبير"
+        },
+        "minutes": 115,
+        "rating": "G",
+        "desc": {
+          "en": "Blender's open animation short, 2008.",
+          "ar": "فيلم رسوم متحركة مفتوح من بلندر، ٢٠٠٨."
+        }
+      },
+      {
+        "title": {
+          "en": "Intermission",
+          "ar": "فاصل"
+        },
+        "minutes": 5,
+        "rating": "PG",
+        "desc": {
+          "en": "A short break between films.",
+          "ar": "استراحة قصيرة بين الأفلام."
+        }
+      },
+      {
+        "title": {
+          "en": "BipBop",
+          "ar": "بيب بوب"
+        },
+        "minutes": 115,
+        "rating": "G",
+        "desc": {
+          "en": "Apple's sample reel for HTTP Live Streaming.",
+          "ar": "شريط عيّنة من آبل لتقنية البث المباشر."
         }
       }
     ]
