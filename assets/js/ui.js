@@ -49,6 +49,7 @@
         "</div></div>";
 
       this.layer.innerHTML = html;
+      this.layer.className = "dialog-layer" + (opts.place === "corner" ? " is-corner" : "");
       this.layer.hidden = false;
       this.el = U.$(".dialog", this.layer);
       this._onCancel = opts.onCancel || null;
@@ -76,6 +77,7 @@
     close: function (silent) {
       if (!this.el) return;
       this.layer.hidden = true;
+      this.layer.className = "dialog-layer";
       this.layer.innerHTML = "";
       this.el = null;
       var onCancel = this._onCancel;

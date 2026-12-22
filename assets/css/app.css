@@ -816,7 +816,7 @@ svg {
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
   gap: 1.4rem 1.1rem;
   padding: 0.7rem 0.35rem 2rem;
 }
@@ -1426,6 +1426,18 @@ svg {
   display: none;
 }
 
+/* Programme details sit in the bottom-right corner so they never cover the
+   guide's sticky channel column (always on the left) or the time ruler. */
+.dialog-layer.is-corner {
+  display: block;
+}
+
+.dialog-layer.is-corner .dialog {
+  position: absolute;
+  inset: auto 2.5rem 2.5rem auto;
+  width: min(38rem, 42vw);
+}
+
 @keyframes fadeIn {
   from { opacity: 0; }
   to { opacity: 1; }
@@ -1924,7 +1936,7 @@ svg {
     --pad: 1.6rem;
   }
   .grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
   }
   .search {
     grid-template-columns: 24rem 1fr;
@@ -1979,7 +1991,7 @@ svg {
     grid-template-columns: 1fr;
   }
   .grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
   }
   .epg-ruler,
   .epg-row {

@@ -31,7 +31,7 @@
     return (
       '<button type="button" class="card" data-focusable data-focus-id="video-' + esc(video.id) + '"' +
       ' data-action="video" data-id="' + esc(video.id) + '">' +
-      '<span class="card-art"><img src="' + esc(video.poster) + '" alt="" loading="lazy">' +
+      '<span class="card-art"><img src="' + esc(video.backdrop || video.poster) + '" alt="" loading="lazy">' +
       (pct
         ? '<span class="card-progress"><span style="width:' + pct.toFixed(1) + '%"></span></span>'
         : "") +
@@ -148,10 +148,28 @@
 
     html += rowHtml("row-continue", I18N.t("home.continue"), continueCards);
     html += rowHtml("row-live", I18N.t("home.liveNow"), liveCards, I18N.t("home.liveHint"));
-    html += rowHtml("row-featured", I18N.t("home.featured"), byCategory("movies", 10));
-    html += rowHtml("row-docs", I18N.t("home.docs"), byCategory("documentary", 10));
-    html += rowHtml("row-series", I18N.t("home.series"), byCategory("series", 10));
-    html += rowHtml("row-kids", I18N.t("home.kids"), byCategory("kids", 10));
+    /* One row per category that has enough in it to read as a shelf; a small
+       catalogue gets a single row of everything instead of three rows of one. */
+    var categoryRows = [
+      { id: "movies", label: "home.films" },
+      { id: "animation", label: "home.animation" },
+      { id: "family", label: "home.family" }
+    ].filter(function (entry) {
+      return videos.filter(function (v) {
+        return v.category === entry.id;
+      }).length >= 2;
+    });
+
+    if (categoryRows.length) {
+      categoryRows.forEach(function (entry) {
+        html += rowHtml("row-" + entry.id, I18N.t(entry.label), byCategory(entry.id, 10));
+      });
+      if (videos.length <= 8) {
+        html += rowHtml("row-all", I18N.t("home.allTitles"), videos.map(videoCard).join(""));
+      }
+    } else {
+      html += rowHtml("row-all", I18N.t("home.allTitles"), videos.map(videoCard).join(""));
+    }
     html += rowHtml("row-mylist", I18N.t("home.mylist"), favVideos);
 
     return {
@@ -417,7 +435,7 @@
             .map(function (video) {
               return (
                 '<button type="button" class="search-item" data-focusable data-focus-id="s-video-' + esc(video.id) + '" data-action="video" data-id="' + esc(video.id) + '">' +
-                '<img src="' + esc(video.poster) + '" alt="">' +
+                '<img src="' + esc(video.backdrop || video.poster) + '" alt="">' +
                 '<span><span class="s-title">' + esc(pick(video.title)) + "</span>" +
                 '<span class="s-sub">' + esc(metaLine(video)) + "</span></span>" +
                 '<span class="tag">' + esc(pick(Api.categoryName(video.category))) + "</span></button>"
@@ -458,7 +476,7 @@
         .map(function (video) {
           return (
             '<button type="button" class="search-item" data-focusable data-focus-id="s-video-' + esc(video.id) + '" data-action="video" data-id="' + esc(video.id) + '">' +
-            '<img src="' + esc(video.poster) + '" alt="">' +
+            '<img src="' + esc(video.backdrop || video.poster) + '" alt="">' +
             '<span><span class="s-title">' + esc(pick(video.title)) + "</span>" +
             '<span class="s-sub">' + esc(pick(video.description)) + "</span></span>" +
             '<span class="tag">' + esc(pick(Api.categoryName(video.category))) + "</span></button>"
@@ -467,7 +485,7 @@
         .join("");
 
       return (
-        '<div class="search-results-head"><h2>' + esc(I18N.t("search.results")) + "</h2>" +
+        '<div class="search-results-head"><h2>' + esc(I18N.t("search.heading")) + "</h2>" +
         "<span>" + (channels.length + videos.length) + " " + esc(channels.length + videos.length === 1 ? I18N.t("search.result") : I18N.t("search.results")) + "</span></div>" +
         '<div class="search-list">' + channelItems + videoItems + "</div>"
       );
@@ -493,7 +511,7 @@
       '<button type="button" class="key wide" data-focusable data-focus-id="key-space" data-action="key" data-key=" ">' + esc(I18N.t("search.space")) + "</button>" +
       '<button type="button" class="key wide" data-focusable data-focus-id="key-del" data-action="key" data-key="__del__">' + esc(I18N.t("search.delete")) + "</button>" +
       '<button type="button" class="key wide" data-focusable data-focus-id="key-clear" data-action="key" data-key="__clear__">' + esc(I18N.t("search.clear")) + "</button>" +
-      '<button type="button" class="key wide key-accent" data-focusable data-focus-id="key-results" data-action="key" data-key="__results__">' + esc(I18N.t("search.results")) + " ›</button>" +
+      '<button type="button" class="key wide key-accent" data-focusable data-focus-id="key-results" data-action="key" data-key="__results__">' + esc(I18N.t("search.heading")) + " ›</button>" +
       "</div>";
 
     var html =

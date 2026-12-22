@@ -3,504 +3,537 @@
     "name": "Aurora TV",
     "version": "1.0.0",
     "apiVersion": "1",
-    "languages": ["en", "ar"],
+    "languages": [
+      "en",
+      "ar"
+    ],
     "generatedAt": "2026-12-22T00:00:00Z"
   },
   "categories": [
-    { "id": "news", "name": { "en": "News", "ar": "أخبار" } },
-    { "id": "sport", "name": { "en": "Sport", "ar": "رياضة" } },
-    { "id": "movies", "name": { "en": "Movies", "ar": "أفلام" } },
-    { "id": "series", "name": { "en": "Series", "ar": "مسلسلات" } },
-    { "id": "kids", "name": { "en": "Kids", "ar": "أطفال" } },
-    { "id": "documentary", "name": { "en": "Documentary", "ar": "وثائقي" } },
-    { "id": "music", "name": { "en": "Music", "ar": "موسيقى" } },
-    { "id": "lifestyle", "name": { "en": "Lifestyle", "ar": "أسلوب حياة" } }
+    {
+      "id": "movies",
+      "name": {
+        "en": "Films",
+        "ar": "أفلام"
+      }
+    },
+    {
+      "id": "animation",
+      "name": {
+        "en": "Animation",
+        "ar": "رسوم متحركة"
+      }
+    },
+    {
+      "id": "family",
+      "name": {
+        "en": "Family",
+        "ar": "عائلي"
+      }
+    },
+    {
+      "id": "scifi",
+      "name": {
+        "en": "Sci-fi",
+        "ar": "خيال علمي"
+      }
+    }
   ],
   "channels": [
     {
       "id": "ch-101",
       "number": 101,
-      "name": { "en": "Aurora News", "ar": "أورورا نيوز" },
-      "logoText": "AN",
-      "color": "#1f6feb",
-      "category": "news",
-      "language": "en",
-      "enabled": true,
-      "description": {
-        "en": "Rolling news, business and weather, updated every half hour.",
-        "ar": "أخبار متواصلة واقتصاد وطقس، تتحدث كل نصف ساعة."
+      "name": {
+        "en": "Aurora Cinema",
+        "ar": "أورورا سينما"
       },
-      "stream": { "hls": "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8" }
-    },
-    {
-      "id": "ch-102",
-      "number": 102,
-      "name": { "en": "Prime Sport", "ar": "برايم سبورت" },
-      "logoText": "PS",
-      "color": "#0f9d58",
-      "category": "sport",
-      "language": "en",
-      "enabled": true,
-      "description": {
-        "en": "Live matches, analysis desks and the nightly results show.",
-        "ar": "مباريات مباشرة وتحليل وبرنامج نتائج الليلة."
-      },
-      "stream": { "hls": "https://devstreaming-cdn.apple.com/videos/streaming/examples/bipbop_4x3/bipbop_4x3_variant.m3u8" }
-    },
-    {
-      "id": "ch-103",
-      "number": 103,
-      "name": { "en": "Cinema One", "ar": "سينما ون" },
-      "logoText": "C1",
+      "logoText": "AC",
       "color": "#b3261e",
       "category": "movies",
       "language": "en",
       "enabled": true,
       "description": {
-        "en": "Feature films back to back, with a Sunday double bill.",
-        "ar": "أفلام روائية متتابعة، مع عرض مزدوج كل أحد."
+        "en": "Feature films back to back, with a short intermission between them.",
+        "ar": "أفلام روائية متتابعة، مع فاصل قصير بينها."
       },
-      "stream": { "hls": "https://demo.unified-streaming.com/k8s/features/stable/video/tears-of-steel/tears-of-steel.ism/.m3u8" }
+      "stream": {
+        "hls": "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8"
+      }
+    },
+    {
+      "id": "ch-102",
+      "number": 102,
+      "name": {
+        "en": "Aurora Animation",
+        "ar": "أورورا أنيميشن"
+      },
+      "logoText": "AA",
+      "color": "#f4a300",
+      "category": "animation",
+      "language": "en",
+      "enabled": true,
+      "description": {
+        "en": "Animation for all ages, from short films to features.",
+        "ar": "رسوم متحركة لكل الأعمار، من الأفلام القصيرة إلى الطويلة."
+      },
+      "stream": {
+        "hls": "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8"
+      }
+    },
+    {
+      "id": "ch-103",
+      "number": 103,
+      "name": {
+        "en": "Aurora Sci-Fi",
+        "ar": "أورورا خيال علمي"
+      },
+      "logoText": "AS",
+      "color": "#3949ab",
+      "category": "scifi",
+      "language": "en",
+      "enabled": true,
+      "description": {
+        "en": "Science fiction with subtitles, late into the night.",
+        "ar": "خيال علمي مع ترجمة، حتى وقت متأخر من الليل."
+      },
+      "stream": {
+        "hls": "https://test-streams.mux.dev/tos_ismc/main.m3u8"
+      }
     },
     {
       "id": "ch-104",
       "number": 104,
-      "name": { "en": "Kids Planet", "ar": "كوكب الأطفال" },
-      "logoText": "KP",
-      "color": "#f4a300",
-      "category": "kids",
-      "language": "en",
-      "enabled": true,
-      "description": {
-        "en": "Animation and learning shows for ages three to ten.",
-        "ar": "رسوم متحركة وبرامج تعليمية من ثلاثة إلى عشرة أعوام."
+      "name": {
+        "en": "Aurora Classics",
+        "ar": "أورورا كلاسيك"
       },
-      "stream": { "hls": "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8" }
-    },
-    {
-      "id": "ch-105",
-      "number": 105,
-      "name": { "en": "Melody", "ar": "ميلودي" },
-      "logoText": "MD",
-      "color": "#8b5bff",
-      "category": "music",
-      "language": "en",
-      "enabled": true,
-      "description": {
-        "en": "Music videos, live sessions and the late-night playlist.",
-        "ar": "أغاني مصورة وجلسات حية وقائمة الليل."
-      },
-      "stream": { "hls": "https://test-streams.mux.dev/pts_shift/master.m3u8" }
-    },
-    {
-      "id": "ch-106",
-      "number": 106,
-      "name": { "en": "Terra", "ar": "تيرا" },
-      "logoText": "TR",
-      "color": "#2e7d32",
-      "category": "documentary",
-      "language": "en",
-      "enabled": true,
-      "description": {
-        "en": "Nature and science documentaries, narrated and subtitled.",
-        "ar": "أفلام وثائقية عن الطبيعة والعلوم، مع تعليق وترجمة."
-      },
-      "stream": { "hls": "https://test-streams.mux.dev/tos_ismc/main.m3u8" }
-    },
-    {
-      "id": "ch-107",
-      "number": 107,
-      "name": { "en": "Nile Drama", "ar": "نايل دراما" },
-      "logoText": "ND",
-      "color": "#c2185b",
-      "category": "series",
-      "language": "ar",
-      "enabled": true,
-      "description": {
-        "en": "Arabic drama series, two episodes every evening.",
-        "ar": "مسلسلات دراما عربية، حلقتان كل مساء."
-      },
-      "stream": { "hls": "https://demo.unified-streaming.com/k8s/features/stable/video/tears-of-steel/tears-of-steel.ism/.m3u8" }
-    },
-    {
-      "id": "ch-108",
-      "number": 108,
-      "name": { "en": "Chef's Table", "ar": "طاولة الشيف" },
-      "logoText": "CT",
-      "color": "#ef6c00",
-      "category": "lifestyle",
-      "language": "en",
-      "enabled": true,
-      "description": {
-        "en": "Cooking, home and long lunches with people who cook for a living.",
-        "ar": "طبخ ومنزل وغداءات طويلة مع من يعملون في المطبخ."
-      },
-      "stream": { "hls": "https://devstreaming-cdn.apple.com/videos/streaming/examples/bipbop_4x3/bipbop_4x3_variant.m3u8" }
-    },
-    {
-      "id": "ch-109",
-      "number": 109,
-      "name": { "en": "Tech Now", "ar": "تك ناو" },
-      "logoText": "TN",
-      "color": "#00838f",
-      "category": "news",
-      "language": "en",
-      "enabled": true,
-      "description": {
-        "en": "Gadgets, software and the week in technology.",
-        "ar": "أجهزة وبرمجيات وأسبوع التكنولوجيا."
-      },
-      "stream": { "hls": "https://test-streams.mux.dev/pts_shift/master.m3u8" }
-    },
-    {
-      "id": "ch-110",
-      "number": 110,
-      "name": { "en": "Globe", "ar": "غلوب" },
-      "logoText": "GL",
-      "color": "#3949ab",
-      "category": "documentary",
-      "language": "en",
-      "enabled": true,
-      "description": {
-        "en": "Travel films and city walks from six continents.",
-        "ar": "أفلام سفر وجولات في المدن من ست قارات."
-      },
-      "stream": { "hls": "https://test-streams.mux.dev/tos_ismc/main.m3u8" }
-    },
-    {
-      "id": "ch-111",
-      "number": 111,
-      "name": { "en": "Retro Gold", "ar": "ريترو جولد" },
-      "logoText": "RG",
+      "logoText": "AK",
       "color": "#6d4c41",
       "category": "movies",
       "language": "en",
       "enabled": true,
       "description": {
-        "en": "Restored classics from the fifties to the eighties.",
-        "ar": "كلاسيكيات مرممة من الخمسينات إلى الثمانينات."
+        "en": "Older films, shown the way they were made.",
+        "ar": "أفلام قديمة تُعرض كما صُنعت."
       },
-      "stream": { "hls": "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8" }
+      "stream": {
+        "hls": "https://test-streams.mux.dev/pts_shift/master.m3u8"
+      }
     },
     {
-      "id": "ch-112",
-      "number": 112,
-      "name": { "en": "Pulse", "ar": "نبض" },
-      "logoText": "PL",
-      "color": "#00897b",
-      "category": "news",
-      "language": "ar",
+      "id": "ch-105",
+      "number": 105,
+      "name": {
+        "en": "Aurora Family",
+        "ar": "أورورا عائلي"
+      },
+      "logoText": "AF",
+      "color": "#0f9d58",
+      "category": "family",
+      "language": "en",
       "enabled": true,
       "description": {
-        "en": "Talk, health and consumer affairs in Arabic.",
-        "ar": "حوارات وصحة وشؤون المستهلك بالعربية."
+        "en": "Something for the whole room, no adverts.",
+        "ar": "شيء للجميع، بدون إعلانات."
       },
-      "stream": { "hls": "https://devstreaming-cdn.apple.com/videos/streaming/examples/bipbop_4x3/bipbop_4x3_variant.m3u8" }
+      "stream": {
+        "hls": "https://devstreaming-cdn.apple.com/videos/streaming/examples/bipbop_4x3/bipbop_4x3_variant.m3u8"
+      }
+    },
+    {
+      "id": "ch-106",
+      "number": 106,
+      "name": {
+        "en": "Aurora Shorts",
+        "ar": "أورورا شورتس"
+      },
+      "logoText": "AO",
+      "color": "#8b5bff",
+      "category": "animation",
+      "language": "en",
+      "enabled": true,
+      "description": {
+        "en": "Short films and idents on a loop.",
+        "ar": "أفلام قصيرة وفواصل على مدار اليوم."
+      },
+      "stream": {
+        "hls": "https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/master.m3u8"
+      }
     }
   ],
   "videos": [
     {
-      "id": "v-last-signal",
-      "title": { "en": "The Last Signal", "ar": "الإشارة الأخيرة" },
+      "id": "v-big-buck-bunny",
+      "title": {
+        "en": "Big Buck Bunny",
+        "ar": "الأرنب الكبير"
+      },
+      "category": "animation",
+      "year": 2008,
+      "durationSec": 634,
+      "rating": "G",
+      "poster": "assets/img/poster-big-buck-bunny.jpg",
+      "backdrop": "assets/img/backdrop-big-buck-bunny.jpg",
+      "featured": false,
+      "enabled": true,
+      "description": {
+        "en": "A gentle giant of a rabbit deals with three rodents who will not leave him alone, in Blender's first open film. Sunny, wordless and ten minutes long.",
+        "ar": "أرنب ضخم وطيّب يتعامل مع ثلاثة قوارض لا يتركونه في حاله، في أول أفلام بلندر المفتوحة. مشمس وبلا حوار، عشر دقائق."
+      },
+      "stream": {
+        "hls": "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8"
+      },
+      "subtitles": []
+    },
+    {
+      "id": "v-tears-of-steel",
+      "title": {
+        "en": "Tears of Steel",
+        "ar": "دموع من فولاذ"
+      },
       "category": "movies",
-      "year": 2025,
-      "durationSec": 6720,
+      "year": 2012,
+      "durationSec": 734,
       "rating": "12+",
-      "poster": "assets/img/poster-last-signal.jpg",
-      "backdrop": "assets/img/backdrop-last-signal.jpg",
+      "poster": "assets/img/poster-tears-of-steel.jpg",
+      "backdrop": "assets/img/backdrop-tears-of-steel.jpg",
       "featured": true,
       "enabled": true,
       "description": {
-        "en": "A radio engineer in a coastal town picks up a transmission that should not exist, and has four days to decide who to tell.",
-        "ar": "مهندس إرسال في بلدة ساحلية يلتقط بثاً لا يجب أن يكون موجوداً، وأمامه أربعة أيام ليقرر من يخبر."
+        "en": "Blender's open sci-fi short, set in Amsterdam: a small team tries to undo a robot uprising by repairing one moment in the past. Released under a Creative Commons licence.",
+        "ar": "فيلم خيال علمي قصير من مؤسسة بلندر، في أمستردام: فريق صغير يحاول إيقاف ثورة الآلات بإصلاح لحظة واحدة في الماضي. منشور برخصة المشاع الإبداعي."
       },
-      "stream": { "hls": "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8" },
-      "subtitles": [
-        { "lang": "en", "label": { "en": "English", "ar": "الإنجليزية" }, "src": "assets/data/subtitles/sample-en.vtt", "default": true }
-      ]
-    },
-    {
-      "id": "v-desert-road",
-      "title": { "en": "Desert Road", "ar": "طريق الصحراء" },
-      "category": "movies",
-      "year": 2023,
-      "durationSec": 5940,
-      "rating": "PG",
-      "poster": "assets/img/poster-desert-road.jpg",
-      "backdrop": "assets/img/backdrop-desert-road.jpg",
-      "featured": false,
-      "enabled": true,
-      "description": {
-        "en": "Two sisters drive a delivery truck across the western desert and run out of reasons to keep going.",
-        "ar": "شقيقتان تقودان شاحنة توصيل عبر الصحراء الغربية، وتنفد الأسباب التي تدفعهما للاستمرار."
+      "stream": {
+        "hls": "https://test-streams.mux.dev/tos_ismc/main.m3u8"
       },
-      "stream": { "hls": "https://devstreaming-cdn.apple.com/videos/streaming/examples/bipbop_4x3/bipbop_4x3_variant.m3u8" },
       "subtitles": []
     },
     {
-      "id": "v-blue-hour",
-      "title": { "en": "Blue Hour", "ar": "الساعة الزرقاء" },
-      "category": "documentary",
-      "year": 2024,
-      "durationSec": 3480,
-      "rating": "PG",
-      "poster": "assets/img/poster-blue-hour.jpg",
-      "backdrop": "assets/img/backdrop-blue-hour.jpg",
-      "featured": false,
-      "enabled": true,
-      "description": {
-        "en": "A year with the fishermen who leave the harbour at three in the morning and are back before the city wakes.",
-        "ar": "عام مع الصيادين الذين يتركون الميناء في الثالثة صباحاً ويعودون قبل أن تستيقظ المدينة."
+      "id": "v-bipbop",
+      "title": {
+        "en": "BipBop",
+        "ar": "بيب بوب"
       },
-      "stream": { "hls": "https://demo.unified-streaming.com/k8s/features/stable/video/tears-of-steel/tears-of-steel.ism/.m3u8" },
-      "subtitles": []
-    },
-    {
-      "id": "v-paper-boats",
-      "title": { "en": "Paper Boats", "ar": "قوارب ورقية" },
-      "category": "kids",
-      "year": 2022,
-      "durationSec": 2700,
+      "category": "family",
+      "year": 2010,
+      "durationSec": 600,
       "rating": "G",
-      "poster": "assets/img/poster-paper-boats.jpg",
-      "backdrop": "assets/img/backdrop-paper-boats.jpg",
+      "poster": "assets/img/poster-bipbop.jpg",
+      "backdrop": "assets/img/backdrop-bipbop.jpg",
       "featured": false,
       "enabled": true,
       "description": {
-        "en": "A boy folds a paper boat and follows it down the river, meeting everyone who lives along the water.",
-        "ar": "طفل يطوي قارباً ورقياً ويتابعه في النهر، فيلتقي بكل من يعيش على الماء."
+        "en": "Apple's sample film for HTTP Live Streaming, included here so the demo plays with no server of its own. It is a test reel, not a feature.",
+        "ar": "فيلم عيّنة من آبل لتقنية البث المباشر، مضاف هنا ليعمل العرض التجريبي بدون سيرفر. هو شريط اختبار وليس فيلماً روائياً."
       },
-      "stream": { "hls": "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8" },
-      "subtitles": []
-    },
-    {
-      "id": "v-static",
-      "title": { "en": "Static", "ar": "تشويش" },
-      "category": "movies",
-      "year": 2024,
-      "durationSec": 6180,
-      "rating": "15+",
-      "poster": "assets/img/poster-static.jpg",
-      "backdrop": "assets/img/backdrop-static.jpg",
-      "featured": true,
-      "enabled": true,
-      "description": {
-        "en": "A late-night radio host starts taking calls from a listener who describes her studio in detail.",
-        "ar": "مذيعة برنامج ليلي تبدأ في استقبال اتصالات من مستمع يصف لها الاستوديو بالتفصيل."
+      "stream": {
+        "hls": "https://devstreaming-cdn.apple.com/videos/streaming/examples/bipbop_4x3/bipbop_4x3_variant.m3u8"
       },
-      "stream": { "hls": "https://test-streams.mux.dev/tos_ismc/main.m3u8" },
-      "subtitles": []
-    },
-    {
-      "id": "v-cartographer",
-      "title": { "en": "The Cartographer", "ar": "رسّام الخرائط" },
-      "category": "documentary",
-      "year": 2021,
-      "durationSec": 4140,
-      "rating": "PG",
-      "poster": "assets/img/poster-cartographer.jpg",
-      "backdrop": "assets/img/backdrop-cartographer.jpg",
-      "featured": false,
-      "enabled": true,
-      "description": {
-        "en": "Forty years of drawing maps by hand, and the two coastlines that never agreed with the survey.",
-        "ar": "أربعون عاماً في رسم الخرائط يدوياً، وخطان ساحليان لم يتفقا أبداً مع المسح."
-      },
-      "stream": { "hls": "https://test-streams.mux.dev/pts_shift/master.m3u8" },
-      "subtitles": []
-    },
-    {
-      "id": "v-night-shift",
-      "title": { "en": "Night Shift", "ar": "وردية الليل" },
-      "category": "series",
-      "year": 2025,
-      "durationSec": 2640,
-      "rating": "12+",
-      "poster": "assets/img/poster-night-shift.jpg",
-      "backdrop": "assets/img/backdrop-night-shift.jpg",
-      "featured": false,
-      "enabled": true,
-      "description": {
-        "en": "Season one, episode one. A hospital kitchen runs through the night with three people and one working oven.",
-        "ar": "الموسم الأول، الحلقة الأولى. مطبخ مستشفى يعمل طوال الليل بثلاثة أشخاص وفرن واحد صالح."
-      },
-      "stream": { "hls": "https://devstreaming-cdn.apple.com/videos/streaming/examples/bipbop_4x3/bipbop_4x3_variant.m3u8" },
-      "subtitles": []
-    },
-    {
-      "id": "v-salt-iron",
-      "title": { "en": "Salt and Iron", "ar": "ملح وحديد" },
-      "category": "documentary",
-      "year": 2020,
-      "durationSec": 3900,
-      "rating": "PG",
-      "poster": "assets/img/poster-salt-iron.jpg",
-      "backdrop": "assets/img/backdrop-salt-iron.jpg",
-      "featured": false,
-      "enabled": true,
-      "description": {
-        "en": "The last working shipyard on the coast, told by the welders who stayed.",
-        "ar": "آخر حوض بناء سفن عامل على الساحل، يرويه اللحّامون الذين بقوا."
-      },
-      "stream": { "hls": "https://demo.unified-streaming.com/k8s/features/stable/video/tears-of-steel/tears-of-steel.ism/.m3u8" },
-      "subtitles": []
-    },
-    {
-      "id": "v-orbit-7",
-      "title": { "en": "Orbit 7", "ar": "المدار ٧" },
-      "category": "series",
-      "year": 2026,
-      "durationSec": 3300,
-      "rating": "12+",
-      "poster": "assets/img/poster-orbit-7.jpg",
-      "backdrop": "assets/img/backdrop-orbit-7.jpg",
-      "featured": true,
-      "enabled": true,
-      "description": {
-        "en": "Six months into a solo mission, the station's maintenance log starts answering back.",
-        "ar": "بعد ستة أشهر في مهمة فردية، يبدأ سجل صيانة المحطة في الرد."
-      },
-      "stream": { "hls": "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8" },
-      "subtitles": []
-    },
-    {
-      "id": "v-quiet-kitchen",
-      "title": { "en": "The Quiet Kitchen", "ar": "المطبخ الهادئ" },
-      "category": "lifestyle",
-      "year": 2024,
-      "durationSec": 2100,
-      "rating": "G",
-      "poster": "assets/img/poster-quiet-kitchen.jpg",
-      "backdrop": "assets/img/backdrop-quiet-kitchen.jpg",
-      "featured": false,
-      "enabled": true,
-      "description": {
-        "en": "Four dishes cooked without a timer, and why the second one always takes longer.",
-        "ar": "أربعة أطباق تُطهى بدون مؤقت، ولماذا يستغرق الثاني وقتاً أطول دائماً."
-      },
-      "stream": { "hls": "https://test-streams.mux.dev/tos_ismc/main.m3u8" },
-      "subtitles": []
-    },
-    {
-      "id": "v-pico-moon",
-      "title": { "en": "Pico and the Moon", "ar": "بيكو والقمر" },
-      "category": "kids",
-      "year": 2023,
-      "durationSec": 1500,
-      "rating": "G",
-      "poster": "assets/img/poster-pico-moon.jpg",
-      "backdrop": "assets/img/backdrop-pico-moon.jpg",
-      "featured": false,
-      "enabled": true,
-      "description": {
-        "en": "Pico tries to return the moon to the sky before morning, with help from a very patient cat.",
-        "ar": "بيكو يحاول إعادة القمر إلى السماء قبل الصباح، بمساعدة قط صبور جداً."
-      },
-      "stream": { "hls": "https://devstreaming-cdn.apple.com/videos/streaming/examples/bipbop_4x3/bipbop_4x3_variant.m3u8" },
-      "subtitles": []
-    },
-    {
-      "id": "v-city-lines",
-      "title": { "en": "City of Lines", "ar": "مدينة الخطوط" },
-      "category": "documentary",
-      "year": 2022,
-      "durationSec": 4560,
-      "rating": "PG",
-      "poster": "assets/img/poster-city-lines.jpg",
-      "backdrop": "assets/img/backdrop-city-lines.jpg",
-      "featured": false,
-      "enabled": true,
-      "description": {
-        "en": "How a tram line drawn in 1912 still decides where the city builds and where it does not.",
-        "ar": "كيف لا يزال خط ترام رُسم عام ١٩١٢ يحدد أين تبني المدينة وأين لا تبني."
-      },
-      "stream": { "hls": "https://test-streams.mux.dev/pts_shift/master.m3u8" },
       "subtitles": []
     }
   ],
   "epgTemplates": {
     "ch-101": [
-      { "title": { "en": "Morning Brief", "ar": "موجز الصباح" }, "minutes": 60, "desc": { "en": "The stories setting the day, with the business desk.", "ar": "أهم أخبار اليوم مع قسم الاقتصاد." } },
-      { "title": { "en": "World at Noon", "ar": "العالم ظهراً" }, "minutes": 60, "desc": { "en": "Live reports from correspondents in six cities.", "ar": "تقارير مباشرة من مراسلين في ست مدن." } },
-      { "title": { "en": "Market Watch", "ar": "مراقبة السوق" }, "minutes": 30, "desc": { "en": "Currencies, commodities and the closing bell.", "ar": "العملات والسلع وجرس الإغلاق." } },
-      { "title": { "en": "The Interview", "ar": "الحوار" }, "minutes": 30, "desc": { "en": "One guest, thirty minutes, no press release.", "ar": "ضيف واحد، ثلاثون دقيقة، بلا بيانات صحفية." } },
-      { "title": { "en": "Evening News", "ar": "أخبار المساء" }, "minutes": 60, "desc": { "en": "The full bulletin, weather and sport.", "ar": "النشرة الكاملة والطقس والرياضة." } },
-      { "title": { "en": "Night Desk", "ar": "مكتب الليل" }, "minutes": 60, "desc": { "en": "Late updates and tomorrow's front pages.", "ar": "تحديثات متأخرة وصفحات الغد الأولى." } }
+      {
+        "title": {
+          "en": "Tears of Steel",
+          "ar": "دموع من فولاذ"
+        },
+        "minutes": 13,
+        "desc": {
+          "en": "Sci-fi short from the Blender Foundation.",
+          "ar": "فيلم خيال علمي قصير من مؤسسة بلندر."
+        }
+      },
+      {
+        "title": {
+          "en": "Intermission",
+          "ar": "فاصل"
+        },
+        "minutes": 2,
+        "desc": {
+          "en": "A short break between films.",
+          "ar": "استراحة قصيرة بين الأفلام."
+        }
+      },
+      {
+        "title": {
+          "en": "Big Buck Bunny",
+          "ar": "الأرنب الكبير"
+        },
+        "minutes": 11,
+        "desc": {
+          "en": "Animation, 2008.",
+          "ar": "رسوم متحركة، ٢٠٠٨."
+        }
+      },
+      {
+        "title": {
+          "en": "Coming up",
+          "ar": "التالي"
+        },
+        "minutes": 2,
+        "desc": {
+          "en": "What is on next.",
+          "ar": "ما يُعرض بعد قليل."
+        }
+      }
     ],
     "ch-102": [
-      { "title": { "en": "Training Ground", "ar": "أرض التدريب" }, "minutes": 60, "desc": { "en": "Sessions, signings and the morning medicals.", "ar": "الحصص والانتقالات والفحوص الصباحية." } },
-      { "title": { "en": "Matchday Live", "ar": "يوم المباراة" }, "minutes": 120, "desc": { "en": "Full match coverage with studio analysis.", "ar": "تغطية كاملة للمباراة مع تحليل الاستوديو." } },
-      { "title": { "en": "The Analysis Room", "ar": "غرفة التحليل" }, "minutes": 60, "desc": { "en": "Three former players and a tactics board.", "ar": "ثلاثة لاعبين سابقين ولوحة تكتيك." } },
-      { "title": { "en": "Results Service", "ar": "نتائج اليوم" }, "minutes": 30, "desc": { "en": "Every goal from every ground.", "ar": "كل هدف من كل ملعب." } },
-      { "title": { "en": "Classic Rewind", "ar": "إعادة كلاسيكية" }, "minutes": 90, "desc": { "en": "A final from the archive, restored.", "ar": "نهائي من الأرشيف، بعد ترميمه." } }
+      {
+        "title": {
+          "en": "Big Buck Bunny",
+          "ar": "الأرنب الكبير"
+        },
+        "minutes": 11,
+        "desc": {
+          "en": "Blender's first open film.",
+          "ar": "أول أفلام بلندر المفتوحة."
+        }
+      },
+      {
+        "title": {
+          "en": "Station ident",
+          "ar": "فاصل القناة"
+        },
+        "minutes": 1,
+        "desc": {
+          "en": "A minute of the channel's own.",
+          "ar": "دقيقة من إنتاج القناة."
+        }
+      },
+      {
+        "title": {
+          "en": "BipBop",
+          "ar": "بيب بوب"
+        },
+        "minutes": 10,
+        "desc": {
+          "en": "A test reel, shown as animation.",
+          "ar": "شريط اختبار يُعرض كرسوم متحركة."
+        }
+      },
+      {
+        "title": {
+          "en": "Intermission",
+          "ar": "فاصل"
+        },
+        "minutes": 2,
+        "desc": {
+          "en": "Back in a moment.",
+          "ar": "نعود بعد قليل."
+        }
+      }
     ],
     "ch-103": [
-      { "title": { "en": "First Feature", "ar": "الفيلم الأول" }, "minutes": 120, "desc": { "en": "The afternoon film, uninterrupted.", "ar": "فيلم العصر، بدون فواصل." } },
-      { "title": { "en": "Double Bill", "ar": "عرض مزدوج" }, "minutes": 120, "desc": { "en": "Two films that belong together.", "ar": "فيلمان ينتميان لبعضهما." } },
-      { "title": { "en": "Late Cinema", "ar": "سينما الليل" }, "minutes": 120, "desc": { "en": "The one everybody argues about.", "ar": "الفيلم الذي يختلف عليه الجميع." } },
-      { "title": { "en": "Short Cuts", "ar": "أفلام قصيرة" }, "minutes": 30, "desc": { "en": "Three short films from new directors.", "ar": "ثلاثة أفلام قصيرة لمخرجين جدد." } },
-      { "title": { "en": "Behind the Frame", "ar": "خلف الكادر" }, "minutes": 30, "desc": { "en": "How one scene was actually made.", "ar": "كيف صُنع مشهد واحد فعلاً." } }
+      {
+        "title": {
+          "en": "Tears of Steel",
+          "ar": "دموع من فولاذ"
+        },
+        "minutes": 13,
+        "desc": {
+          "en": "With subtitles, as broadcast.",
+          "ar": "مع ترجمة، كما يُبث."
+        }
+      },
+      {
+        "title": {
+          "en": "Behind the frame",
+          "ar": "خلف الكادر"
+        },
+        "minutes": 3,
+        "desc": {
+          "en": "Notes on how the short was made.",
+          "ar": "ملاحظات عن صناعة الفيلم."
+        }
+      },
+      {
+        "title": {
+          "en": "Tears of Steel",
+          "ar": "دموع من فولاذ"
+        },
+        "minutes": 13,
+        "desc": {
+          "en": "Second showing of the evening.",
+          "ar": "العرض الثاني هذا المساء."
+        }
+      },
+      {
+        "title": {
+          "en": "Coming up",
+          "ar": "التالي"
+        },
+        "minutes": 2,
+        "desc": {
+          "en": "What is on next.",
+          "ar": "ما يُعرض بعد قليل."
+        }
+      }
     ],
     "ch-104": [
-      { "title": { "en": "Wake Up Wobble", "ar": "صباح ووبل" }, "minutes": 60, "desc": { "en": "Songs, numbers and a very slow turtle.", "ar": "أغانٍ وأرقام وسلحفاة بطيئة جداً." } },
-      { "title": { "en": "Pico and the Moon", "ar": "بيكو والقمر" }, "minutes": 30, "desc": { "en": "Pico tries to put the moon back.", "ar": "بيكو يحاول إعادة القمر." } },
-      { "title": { "en": "Build It!", "ar": "ابنِها!" }, "minutes": 30, "desc": { "en": "Cardboard, tape and one good idea.", "ar": "كرتون ولاصق وفكرة جيدة واحدة." } },
-      { "title": { "en": "Story Corner", "ar": "ركن الحكايات" }, "minutes": 30, "desc": { "en": "A book read slowly, with the pictures.", "ar": "كتاب يُقرأ بهدوء، مع الصور." } },
-      { "title": { "en": "Quiet Hour", "ar": "ساعة هادئة" }, "minutes": 60, "desc": { "en": "Slow animation for the end of the day.", "ar": "رسوم متحركة هادئة لآخر اليوم." } }
+      {
+        "title": {
+          "en": "Tears of Steel",
+          "ar": "دموع من فولاذ"
+        },
+        "minutes": 13,
+        "desc": {
+          "en": "The restored presentation.",
+          "ar": "النسخة المرممة."
+        }
+      },
+      {
+        "title": {
+          "en": "Projectionist's notes",
+          "ar": "ملاحظات عامل العرض"
+        },
+        "minutes": 4,
+        "desc": {
+          "en": "On the print and the sound.",
+          "ar": "عن النسخة والصوت."
+        }
+      },
+      {
+        "title": {
+          "en": "Big Buck Bunny",
+          "ar": "الأرنب الكبير"
+        },
+        "minutes": 11,
+        "desc": {
+          "en": "Animation, 2008.",
+          "ar": "رسوم متحركة، ٢٠٠٨."
+        }
+      },
+      {
+        "title": {
+          "en": "Intermission",
+          "ar": "فاصل"
+        },
+        "minutes": 2,
+        "desc": {
+          "en": "A short break.",
+          "ar": "استراحة قصيرة."
+        }
+      }
     ],
     "ch-105": [
-      { "title": { "en": "The Breakfast Mix", "ar": "مزيج الإفطار" }, "minutes": 120, "desc": { "en": "Videos with the volume left where it is.", "ar": "أغانٍ مصورة بالصوت كما هو." } },
-      { "title": { "en": "Live Session", "ar": "جلسة حية" }, "minutes": 60, "desc": { "en": "One band, one room, no overdubs.", "ar": "فرقة واحدة، غرفة واحدة، بلا تصحيح." } },
-      { "title": { "en": "Top Twenty", "ar": "العشرون الأوائل" }, "minutes": 60, "desc": { "en": "This week's countdown, counted properly.", "ar": "ترتيب هذا الأسبوع، محسوباً بدقة." } },
-      { "title": { "en": "Night Playlist", "ar": "قائمة الليل" }, "minutes": 180, "desc": { "en": "Slow records until morning.", "ar": "تسجيلات هادئة حتى الصباح." } }
+      {
+        "title": {
+          "en": "BipBop",
+          "ar": "بيب بوب"
+        },
+        "minutes": 10,
+        "desc": {
+          "en": "A test reel for the whole room.",
+          "ar": "شريط اختبار للجميع."
+        }
+      },
+      {
+        "title": {
+          "en": "Big Buck Bunny",
+          "ar": "الأرنب الكبير"
+        },
+        "minutes": 11,
+        "desc": {
+          "en": "Sunny, wordless animation.",
+          "ar": "رسوم متحركة مشمسة بلا حوار."
+        }
+      },
+      {
+        "title": {
+          "en": "Station ident",
+          "ar": "فاصل القناة"
+        },
+        "minutes": 1,
+        "desc": {
+          "en": "A minute of the channel's own.",
+          "ar": "دقيقة من إنتاج القناة."
+        }
+      },
+      {
+        "title": {
+          "en": "Coming up",
+          "ar": "التالي"
+        },
+        "minutes": 2,
+        "desc": {
+          "en": "What is on next.",
+          "ar": "ما يُعرض بعد قليل."
+        }
+      }
     ],
     "ch-106": [
-      { "title": { "en": "Blue Hour", "ar": "الساعة الزرقاء" }, "minutes": 60, "desc": { "en": "Before the city wakes, the harbour does.", "ar": "قبل أن تستيقظ المدينة، يستيقظ الميناء." } },
-      { "title": { "en": "Deep Field", "ar": "المجال العميق" }, "minutes": 60, "desc": { "en": "What the telescope saw and what it means.", "ar": "ما رآه التلسكوب وما يعنيه." } },
-      { "title": { "en": "River Systems", "ar": "أنظمة الأنهار" }, "minutes": 60, "desc": { "en": "One river, four countries, one agreement.", "ar": "نهر واحد، أربع دول، اتفاق واحد." } },
-      { "title": { "en": "The Cartographer", "ar": "رسّام الخرائط" }, "minutes": 90, "desc": { "en": "Forty years of drawing coastlines by hand.", "ar": "أربعون عاماً في رسم السواحل يدوياً." } },
-      { "title": { "en": "Field Notes", "ar": "ملاحظات ميدانية" }, "minutes": 30, "desc": { "en": "Short reports from the team in the field.", "ar": "تقارير قصيرة من الفريق الميداني." } }
-    ],
-    "ch-107": [
-      { "title": { "en": "Bayt Al-Aila", "ar": "بيت العيلة" }, "minutes": 45, "desc": { "en": "الحلقة ١٢: قرار البيت كله معلّق على مكالمة واحدة.", "ar": "الحلقة ١٢: قرار البيت كله معلّق على مكالمة واحدة." } },
-      { "title": { "en": "Two Streets Away", "ar": "شارعين بعيد" }, "minutes": 45, "desc": { "en": "الحلقة ٥: جار جديد يعرف أكثر مما يقول.", "ar": "الحلقة ٥: جار جديد يعرف أكثر مما يقول." } },
-      { "title": { "en": "The Late Visit", "ar": "الزيارة المتأخرة" }, "minutes": 45, "desc": { "en": "الحلقة ٩: زيارة في وقت متأخر تغيّر كل شيء.", "ar": "الحلقة ٩: زيارة في وقت متأخر تغيّر كل شيء." } },
-      { "title": { "en": "Family Archive", "ar": "أرشيف العيلة" }, "minutes": 30, "desc": { "en": "صور وذكريات من مشاهد المسلسل.", "ar": "صور وذكريات من مشاهد المسلسل." } }
-    ],
-    "ch-108": [
-      { "title": { "en": "The Quiet Kitchen", "ar": "المطبخ الهادئ" }, "minutes": 30, "desc": { "en": "Four dishes, no timer.", "ar": "أربعة أطباق، بلا مؤقت." } },
-      { "title": { "en": "Long Lunch", "ar": "غداء طويل" }, "minutes": 60, "desc": { "en": "One table, four hours, no phones.", "ar": "طاولة واحدة، أربع ساعات، بلا هواتف." } },
-      { "title": { "en": "Market Run", "ar": "جولة السوق" }, "minutes": 30, "desc": { "en": "Buying for six with what is in season.", "ar": "الشراء لستة أشخاص بما هو في موسمه." } },
-      { "title": { "en": "Small Spaces", "ar": "مساحات صغيرة" }, "minutes": 30, "desc": { "en": "A kitchen built into two square metres.", "ar": "مطبخ داخل مترين مربعين." } }
-    ],
-    "ch-109": [
-      { "title": { "en": "First Look", "ar": "أول نظرة" }, "minutes": 30, "desc": { "en": "The launches that actually shipped.", "ar": "الإصدارات التي وصلت فعلاً." } },
-      { "title": { "en": "Under the Hood", "ar": "تحت الغطاء" }, "minutes": 30, "desc": { "en": "How the thing works, without the marketing.", "ar": "كيف يعمل الشيء، بدون تسويق." } },
-      { "title": { "en": "The Week in Tech", "ar": "أسبوع التكنولوجيا" }, "minutes": 60, "desc": { "en": "Five stories, ranked by consequence.", "ar": "خمس قصص مرتبة حسب أثرها." } },
-      { "title": { "en": "Repair Desk", "ar": "مكتب الإصلاح" }, "minutes": 30, "desc": { "en": "Fixing what the shop said to replace.", "ar": "إصلاح ما قال المتجر إنه يُستبدل." } }
-    ],
-    "ch-110": [
-      { "title": { "en": "City of Lines", "ar": "مدينة الخطوط" }, "minutes": 60, "desc": { "en": "A tram line drawn in 1912 still decides the map.", "ar": "خط ترام رُسم عام ١٩١٢ لا يزال يحدد الخريطة." } },
-      { "title": { "en": "Coast Walk", "ar": "مشي الساحل" }, "minutes": 60, "desc": { "en": "Eleven kilometres, one camera, no narration.", "ar": "أحد عشر كيلومتراً، كاميرا واحدة، بلا تعليق." } },
-      { "title": { "en": "Night Train", "ar": "قطار الليل" }, "minutes": 60, "desc": { "en": "Two borders and a dining car.", "ar": "حدودان وعربة طعام." } },
-      { "title": { "en": "Postcards", "ar": "بطاقات بريدية" }, "minutes": 30, "desc": { "en": "Five minutes in five towns.", "ar": "خمس دقائق في خمس بلدات." } }
-    ],
-    "ch-111": [
-      { "title": { "en": "Restored: The Long Pier", "ar": "مرمم: الرصيف الطويل" }, "minutes": 120, "desc": { "en": "1958, restored from the original negative.", "ar": "١٩٥٨، مرمم من النسخة الأصلية." } },
-      { "title": { "en": "Restored: Sunday Best", "ar": "مرمم: أفضل ثياب الأحد" }, "minutes": 120, "desc": { "en": "1964, with a new score.", "ar": "١٩٦٤، بموسيقى جديدة." } },
-      { "title": { "en": "Projectionist's Notes", "ar": "ملاحظات عامل العرض" }, "minutes": 30, "desc": { "en": "The reels that arrived damaged.", "ar": "البكرات التي وصلت تالفة." } },
-      { "title": { "en": "Double Feature", "ar": "عرض مزدوج" }, "minutes": 150, "desc": { "en": "Two shorts and the main picture.", "ar": "فيلمان قصيران والفيلم الرئيسي." } }
-    ],
-    "ch-112": [
-      { "title": { "en": "Sabah El Kheir", "ar": "صباح الخير" }, "minutes": 90, "desc": { "en": "صباح وضوء وحوار خفيف.", "ar": "صباح وضوء وحوار خفيف." } },
-      { "title": { "en": "Ask the Doctor", "ar": "اسأل الطبيب" }, "minutes": 60, "desc": { "en": "أسئلة المشاهدين مع طبيب الأسرة.", "ar": "أسئلة المشاهدين مع طبيب الأسرة." } },
-      { "title": { "en": "Consumer File", "ar": "ملف المستهلك" }, "minutes": 30, "desc": { "en": "الأسعار وحقوق المشتري.", "ar": "الأسعار وحقوق المشتري." } },
-      { "title": { "en": "Open Line", "ar": "خط مفتوح" }, "minutes": 60, "desc": { "en": "مداخلات مباشرة على الهواء.", "ar": "مداخلات مباشرة على الهواء." } }
+      {
+        "title": {
+          "en": "Short film: Tears of Steel",
+          "ar": "فيلم قصير: دموع من فولاذ"
+        },
+        "minutes": 13,
+        "desc": {
+          "en": "The short, uncut.",
+          "ar": "الفيلم كاملاً."
+        }
+      },
+      {
+        "title": {
+          "en": "Ident",
+          "ar": "فاصل"
+        },
+        "minutes": 1,
+        "desc": {
+          "en": "Thirty seconds of the channel.",
+          "ar": "ثلاثون ثانية للقناة."
+        }
+      },
+      {
+        "title": {
+          "en": "Short film: Big Buck Bunny",
+          "ar": "فيلم قصير: الأرنب الكبير"
+        },
+        "minutes": 11,
+        "desc": {
+          "en": "The short, uncut.",
+          "ar": "الفيلم كاملاً."
+        }
+      },
+      {
+        "title": {
+          "en": "Intermission",
+          "ar": "فاصل"
+        },
+        "minutes": 2,
+        "desc": {
+          "en": "Back in a moment.",
+          "ar": "نعود بعد قليل."
+        }
+      }
     ]
   },
   "users": [
-    { "id": "u-viewer", "name": "Living Room", "role": "viewer", "enabled": true, "pin": "1234", "note": "Default TV profile" },
-    { "id": "u-sara", "name": "Sara", "role": "viewer", "enabled": true, "pin": "2468", "note": "Kids profile, PIN locked" },
-    { "id": "u-admin", "name": "Admin", "role": "admin", "enabled": true, "pin": "0000", "note": "Content manager" }
+    {
+      "id": "u-viewer",
+      "name": "Living Room",
+      "role": "viewer",
+      "enabled": true,
+      "pin": "1234",
+      "note": "Default TV profile"
+    },
+    {
+      "id": "u-sara",
+      "name": "Sara",
+      "role": "viewer",
+      "enabled": true,
+      "pin": "2468",
+      "note": "Kids profile, PIN locked"
+    },
+    {
+      "id": "u-admin",
+      "name": "Admin",
+      "role": "admin",
+      "enabled": true,
+      "pin": "0000",
+      "note": "Content manager"
+    }
   ]
 }

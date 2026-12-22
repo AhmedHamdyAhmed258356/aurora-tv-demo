@@ -252,6 +252,7 @@
       var start = new Date(programme.startsAt);
       var end = new Date(programme.endsAt);
       Dialog.open({
+        place: "corner",
         title: I18N.pick(programme.title),
         body: I18N.pick(programme.description),
         facts: [
