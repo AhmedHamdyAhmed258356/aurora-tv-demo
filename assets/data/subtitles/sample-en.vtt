@@ -1,0 +1,16 @@
+WEBVTT
+
+00:00:02.000 --> 00:00:07.000
+Sample subtitle track. This text is shipped with the demo.
+
+00:00:08.000 --> 00:00:14.000
+The player reads subtitle tracks from the stream itself, or from a sidecar file like this one.
+
+00:00:15.000 --> 00:00:22.000
+Press the subtitle button in the player controls to switch tracks or turn them off.
+
+00:00:23.000 --> 00:00:30.000
+On a real deployment the server supplies the WebVTT files next to each title.
+
+00:00:31.000 --> 00:00:38.000
+Right-to-left Arabic subtitles work the same way: add an Arabic track and choose it.

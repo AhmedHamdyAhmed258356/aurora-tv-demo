@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aurora TV · Admin</title>
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/admin.css">
+</head>
+<body>
+
+<div class="boot" id="boot">
+  <p>Loading the admin panel…</p>
+</div>
+
+<!-- login -->
+<section class="login" id="login" hidden>
+  <form class="login-card" id="loginForm" novalidate>
+    <div class="login-brand">
+      <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M6 24 L16 6 L26 24" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="19" r="3" fill="currentColor"/></svg>
+      <span>Aurora<span>TV</span></span>
+    </div>
+    <h1>Admin panel</h1>
+    <p class="login-sub">Sign in to manage channels, films, the guide and users.</p>
+
+    <label class="field">
+      <span>Username</span>
+      <input type="text" id="loginUser" autocomplete="username" required>
+    </label>
+    <label class="field">
+      <span>Password</span>
+      <input type="password" id="loginPass" autocomplete="current-password" required>
+    </label>
+    <p class="login-error" id="loginError" hidden></p>
+    <button class="abtn abtn-primary abtn-block" type="submit">Sign in</button>
+    <p class="login-hint">Demo build · <b>admin</b> / <b>aurora-admin</b> · on a real server these come from the server's environment.</p>
+    <p class="login-back"><a href="index.html">← Back to the player</a></p>
+  </form>
+</section>
+
+<!-- app -->
+<div class="shell" id="shell" hidden>
+  <aside class="side">
+    <div class="side-brand">
+      <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M6 24 L16 6 L26 24" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="19" r="3" fill="currentColor"/></svg>
+      <span>Aurora<span>TV</span></span>
+      <em>admin</em>
+    </div>
+    <nav id="sideNav"></nav>
+    <div class="side-foot">
+      <a href="index.html" class="side-link">Open the player →</a>
+      <button type="button" class="side-link" id="logout">Sign out</button>
+      <p class="side-version" id="sideVersion"></p>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="main-head">
+      <div>
+        <h1 id="pageTitle">Channels</h1>
+        <p id="pageSub"></p>
+      </div>
+      <div class="main-actions">
+        <span class="pill" id="dataPill">Demo dataset</span>
+        <button type="button" class="abtn abtn-primary" id="newBtn">New</button>
+      </div>
+    </header>
+
+    <div class="toolbar">
+      <label class="search-field">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="6.2" stroke="currentColor" stroke-width="1.9"/><path d="M15.6 15.6 20 20" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+        <input type="search" id="filter" placeholder="Filter by name…">
+      </label>
+      <div class="toolbar-hint">Keyboard: <b>Enter</b> edit · <b>Space</b> enable/disable · <b>Del</b> delete · <b>Alt ↑ ↓</b> reorder · <b>N</b> new</div>
+    </div>
+
+    <div class="table-wrap">
+      <table class="table" id="table">
+        <thead id="tableHead"></thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+      <div class="table-empty" id="tableEmpty" hidden>Nothing here yet. Press <b>N</b> to add the first one.</div>
+    </div>
+  </main>
+</div>
+
+<!-- form dialog -->
+<div class="modal" id="modal" hidden>
+  <form class="modal-card" id="modalForm" novalidate>
+    <header class="modal-head">
+      <h2 id="modalTitle">Edit</h2>
+      <button type="button" class="icon-btn" id="modalClose" aria-label="Close">✕</button>
+    </header>
+    <div class="modal-body" id="modalBody"></div>
+    <p class="form-error" id="formError" hidden></p>
+    <footer class="modal-foot">
+      <button type="button" class="abtn" id="modalCancel">Cancel</button>
+      <button type="submit" class="abtn abtn-primary" id="modalSave">Save</button>
+    </footer>
+  </form>
+</div>
+
+<div class="toasts" id="toasts"></div>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/util.js"></script>
+<script src="assets/js/store.js"></script>
+<script src="assets/js/dataset.js"></script>
+<script src="assets/js/api.js"></script>
+<script src="assets/js/admin.js"></script>
+</body>
+</html>
