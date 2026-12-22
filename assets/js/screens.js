@@ -868,8 +868,9 @@
             (action === "quality" && (qualityOptions.indexOf(Store.state.quality) <= 0)) ||
             (action === "subs-pref" && Store.state.subtitles !== "on");
           if (dir < 0 && atFirst) {
-            var rail = document.querySelector('[data-focus-id="nav-settings"]');
-            if (rail) Focus.set(rail);
+            /* Nothing to change at the first value, so let the engine move:
+               it knows the way back to whatever we came from. */
+            Focus.move("left");
             return;
           }
 

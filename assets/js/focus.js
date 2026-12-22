@@ -1,8 +1,16 @@
 /* Aurora TV — spatial focus engine.
-   Real geometry, not tabindex order: every arrow key picks the nearest
-   element in that direction, weighted by how well it lines up. Focus is
-   tracked by a stable id, so it survives a re-render and returns to the same
-   item when a screen is revisited. */
+
+   Two rules, in this order:
+
+   1. Movement stays inside the region the viewer is in. A region is a row of
+      cards, the rail, the guide grid, the on-screen keyboard, a settings list,
+      a menu. Only at a region's edge does focus hand over to the neighbouring
+      region in the direction pressed.
+   2. Movement is reversible. Every move is recorded, and pressing the opposite
+      arrow returns to the element the viewer came from, exactly.
+
+   Focus is tracked by a stable id, so it survives a re-render and returns to
+   the same item when a screen is revisited. */
 (function (global) {
   "use strict";
 
@@ -89,6 +97,7 @@
         this.current.removeAttribute("data-focused");
       }
       this.current = null;
+      this.history = [];
     },
 
     scrollTo: function (el) {
@@ -201,6 +210,35 @@
       return primary + penalty - bonus;
     },
 
+    /* A region is the nearest container that groups controls a viewer thinks
+       of as one thing: a row, a grid, the rail, the guide, a keyboard. */
+    REGION_SELECTOR:
+      ".rail, .row-track, .grid, .settings, .epg-scroll, .keyboard, .chips, #searchResults, .dialog, .player-menu-list, .player-controls, .detail-actions, .hero-actions",
+
+    regionOf: function (el) {
+      if (!el || !el.closest) return null;
+      return el.closest(this.REGION_SELECTOR) || el.parentElement;
+    },
+
+    regionBox: function (region, members) {
+      var box = null;
+      members.forEach(function (el) {
+        var rect = el.getBoundingClientRect();
+        if (!box) {
+          box = { left: rect.left, right: rect.right, top: rect.top, bottom: rect.bottom };
+        } else {
+          box.left = Math.min(box.left, rect.left);
+          box.right = Math.max(box.right, rect.right);
+          box.top = Math.min(box.top, rect.top);
+          box.bottom = Math.max(box.bottom, rect.bottom);
+        }
+      });
+      return box;
+    },
+
+    /* The opposite of a direction, for the reversibility rule. */
+    opposite: { left: "right", right: "left", up: "down", down: "up" },
+
     move: function (dir) {
       var list = this.list();
       if (!list.length) return false;
@@ -208,11 +246,92 @@
         this.set(list[0]);
         return true;
       }
+
+      var self = this;
+      var currentId = this.idOf(this.current);
+
+      /* Rule 2: an immediate reversal returns to where the viewer came from. */
+      this.history = this.history || [];
+      var last = this.history[this.history.length - 1];
+      if (last && last.dir === this.opposite[dir] && last.to === currentId) {
+        var back = document.querySelector('[data-focus-id="' + last.from.replace(/"/g, '\\"') + '"]');
+        if (back && back !== this.current && this.isVisible(back)) {
+          this.history.pop();
+          this.set(back);
+          return true;
+        }
+      }
+
+      /* Rule 1: move inside the current region first. */
+      var region = this.regionOf(this.current);
+      var inside = list.filter(function (el) {
+        return self.regionOf(el) === region;
+      });
+      var target = this.pick(inside, dir);
+
+      if (!target) {
+        /* The edge of the region: hand over to the neighbouring region. */
+        var regions = new Map();
+        list.forEach(function (el) {
+          var key = self.regionOf(el);
+          if (!regions.has(key)) regions.set(key, []);
+          regions.get(key).push(el);
+        });
+        var curRect = this.current.getBoundingClientRect();
+        var bestRegion = null;
+        var bestRegionScore = Infinity;
+        regions.forEach(function (members, key) {
+          if (key === region) return;
+          var box = self.regionBox(key, members);
+          if (!box) return;
+          var score = self.score(curRect, box, dir);
+          if (score !== null && score < bestRegionScore) {
+            bestRegionScore = score;
+            bestRegion = members;
+          }
+        });
+        if (bestRegion) target = this.pick(bestRegion, dir) || bestRegion[0];
+      }
+
+      if (!target) target = this.pick(list, dir);
+
+      if (!target) return false;
+
+      var fromId = currentId;
+      var toId = this.idOf(target);
+      if (fromId && toId) {
+        this.history.push({ from: fromId, to: toId, dir: dir });
+        if (this.history.length > 300) this.history.shift();
+      }
+      this.set(target);
+      return true;
+    },
+
+    /* A screen may hand focus to another element itself (settings rows leave
+       for the rail at their first value). Going through this records the move,
+       so the opposite arrow comes back to the row. */
+    leaveTo: function (el, dir) {
+      if (!el || el === this.current) return false;
+      this.history = this.history || [];
+      var fromId = this.idOf(this.current);
+      var toId = this.idOf(el);
+      if (fromId && toId) {
+        this.history.push({ from: fromId, to: toId, dir: dir || "left" });
+        if (this.history.length > 300) this.history.shift();
+      }
+      this.set(el);
+      return true;
+    },
+
+    /* The best element in a set for a direction, by the same geometry score
+       used everywhere else. */
+    pick: function (candidates, dir) {
+      if (!candidates || !candidates.length) return null;
       var cur = this.current.getBoundingClientRect();
       var best = null;
       var bestScore = Infinity;
-      for (var i = 0; i < list.length; i++) {
-        var candidate = list[i];
+      for (var i = 0; i < candidates.length; i++) {
+        var candidate = candidates[i];
         if (candidate === this.current) continue;
         var score = this.score(cur, candidate.getBoundingClientRect(), dir);
         if (score !== null && score < bestScore) {
@@ -220,11 +339,7 @@
           best = candidate;
         }
       }
-      if (best) {
-        this.set(best);
-        return true;
-      }
-      return false;
+      return best;
     },
 
     activate: function () {

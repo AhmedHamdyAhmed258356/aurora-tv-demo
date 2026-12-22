@@ -530,6 +530,9 @@
 
     openForm: function (id) {
       var config = RESOURCES[this.resource];
+      /* Pages without a create form (Data & export) have no config; the button
+         is hidden there, and this keeps a stray call harmless. */
+      if (!config) return;
       var item = id ? this.rows.filter(function (row) { return row.id === id; })[0] : null;
       this.editingId = id || null;
       this.editing = item ? JSON.parse(JSON.stringify(item)) : config.blank();
