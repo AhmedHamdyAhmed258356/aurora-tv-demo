@@ -108,6 +108,14 @@
     bindVideo: function () {
       var self = this;
       var video = this.video;
+      /* A seek can land inside a cue without a cuechange event, so the
+         overlay is repainted on seek and on time updates too. */
+      video.addEventListener("seeked", function () {
+        if (self.subtitleTrack) self.paintCues();
+      });
+      video.addEventListener("timeupdate", function () {
+        if (self.subtitleTrack) self.paintCues();
+      });
 
       video.addEventListener("play", function () {
         self.root.classList.add("is-playing");
@@ -497,9 +505,16 @@
       var track = this.subtitleTrack || null;
       var text = "";
       var rtl = false;
-      if (track && track.activeCues) {
-        for (var i = 0; i < track.activeCues.length; i++) {
-          text += (text ? "\n" : "") + track.activeCues[i].text;
+      if (track && track.cues) {
+        /* Pick the cue by time rather than reading activeCues: the browser
+           only refreshes those while the media is playing, so a seek or a
+           paused frame would otherwise show nothing. */
+        var now = this.video.currentTime || 0;
+        for (var i = 0; i < track.cues.length; i++) {
+          var cue = track.cues[i];
+          if (cue.startTime <= now && cue.endTime >= now) {
+            text += (text ? "\n" : "") + cue.text;
+          }
         }
         var lang = (track.language || "").toLowerCase();
         rtl = lang.indexOf("ar") === 0 || lang.indexOf("he") === 0 || /[\u0600-\u06FF]/.test(text);
