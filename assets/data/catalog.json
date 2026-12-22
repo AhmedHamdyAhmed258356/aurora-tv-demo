@@ -183,7 +183,24 @@
       "stream": {
         "hls": "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8"
       },
-      "subtitles": []
+      "subtitles": [
+        {
+          "lang": "en",
+          "label": {
+            "en": "English (scene description)",
+            "ar": "الإنجليزية (وصف المشهد)"
+          },
+          "src": "assets/subs/big-buck-bunny.en.vtt"
+        },
+        {
+          "lang": "ar",
+          "label": {
+            "en": "Arabic (scene description)",
+            "ar": "العربية (وصف المشهد)"
+          },
+          "src": "assets/subs/big-buck-bunny.ar.vtt"
+        }
+      ]
     },
     {
       "id": "v-tears-of-steel",
@@ -200,7 +217,7 @@
       "featured": true,
       "enabled": true,
       "description": {
-        "en": "Blender's open sci-fi short, set in Amsterdam: a small team tries to undo a robot uprising by repairing one moment in the past. Released under a Creative Commons licence.",
+        "en": "Blender's open sci-fi short, set in Amsterdam: a small team tries to undo a robot uprising by repairing one moment in the past. Released under a Creative Commons licence. The stream carries the film's own subtitle tracks.",
         "ar": "فيلم خيال علمي قصير من مؤسسة بلندر، في أمستردام: فريق صغير يحاول إيقاف ثورة الآلات بإصلاح لحظة واحدة في الماضي. منشور برخصة المشاع الإبداعي."
       },
       "stream": {

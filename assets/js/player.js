@@ -53,6 +53,7 @@
         qualityLabel: U.$("#ctlQualityLabel"),
         subs: U.$("#ctlSubs"),
         subsLabel: U.$("#ctlSubsLabel"),
+        subsOverlay: U.$("#playerSubs"),
         menu: U.$("#playerMenu"),
         menuTitle: U.$("#playerMenuTitle"),
         menuList: U.$("#playerMenuList"),
@@ -430,6 +431,7 @@
       tracks.forEach(function (track) {
         if (track.parentNode) track.parentNode.removeChild(track);
       });
+      this.clearSubtitleOverlay();
     },
 
     applySidecarSubtitles: function () {
@@ -448,6 +450,16 @@
 
     buildSubtitleList: function () {
       var list = [];
+      /* Tracks the page itself attaches (sidecar WebVTT) come first: they are
+         the ones a viewer can rely on. Stream-provided tracks follow. */
+      var textTracks = this.video.textTracks || [];
+      for (var i = 0; i < textTracks.length; i++) {
+        list.push({
+          label: textTracks[i].label || textTracks[i].language || "Track " + (i + 1),
+          kind: "text",
+          index: i
+        });
+      }
       if (this.hls && this.hls.subtitleTracks) {
         this.hls.subtitleTracks.forEach(function (track, index) {
           list.push({
@@ -457,15 +469,12 @@
           });
         });
       }
-      var textTracks = this.video.textTracks || [];
-      for (var i = 0; i < textTracks.length; i++) {
-        list.push({
-          label: textTracks[i].label || textTracks[i].language || "Track " + (i + 1),
-          kind: "text",
-          index: i
-        });
-      }
       this.subtitles = list;
+      /* A stream with no text tracks says so on the control itself instead of
+         opening an empty menu. */
+      var hasTracks = list.length > 0;
+      this.refs.subs.classList.toggle("is-empty", !hasTracks);
+      this.refs.subs.setAttribute("aria-disabled", hasTracks ? "false" : "true");
       this.updateSubsLabel();
     },
 
@@ -478,10 +487,51 @@
       this.refs.subs.setAttribute("data-subs", label);
     },
 
+    /* Cues are drawn by the player itself: the browser's own rendering is
+       sized for a laptop, cannot be kept clear of the controls, and gives no
+       hook to assert against. Tracks run in "hidden" mode so their cue events
+       still fire, and the text lands in #playerSubs. */
+    paintCues: function () {
+      var overlay = this.refs.subsOverlay;
+      if (!overlay) return;
+      var track = this.subtitleTrack || null;
+      var text = "";
+      var rtl = false;
+      if (track && track.activeCues) {
+        for (var i = 0; i < track.activeCues.length; i++) {
+          text += (text ? "\n" : "") + track.activeCues[i].text;
+        }
+        var lang = (track.language || "").toLowerCase();
+        rtl = lang.indexOf("ar") === 0 || lang.indexOf("he") === 0 || /[\u0600-\u06FF]/.test(text);
+      }
+      text = text.replace(/<[^>]*>/g, "").trim();
+      if (!text) {
+        overlay.hidden = true;
+        overlay.textContent = "";
+        return;
+      }
+      overlay.textContent = text;
+      overlay.dir = rtl ? "rtl" : "ltr";
+      overlay.hidden = false;
+    },
+
+    clearSubtitleOverlay: function () {
+      this.subtitleTrack = null;
+      if (this.refs.subsOverlay) {
+        this.refs.subsOverlay.hidden = true;
+        this.refs.subsOverlay.textContent = "";
+      }
+    },
+
     applySubtitle: function (entryIndex) {
+      var self = this;
       var textTracks = this.video.textTracks || [];
-      for (var i = 0; i < textTracks.length; i++) textTracks[i].mode = "disabled";
+      for (var i = 0; i < textTracks.length; i++) {
+        textTracks[i].mode = "disabled";
+        textTracks[i].oncuechange = null;
+      }
       if (this.hls) this.hls.subtitleTrack = -1;
+      this.clearSubtitleOverlay();
 
       if (entryIndex < 0 || !this.subtitles[entryIndex]) {
         this.subtitleIndex = -1;
@@ -493,7 +543,13 @@
       if (entry.kind === "hls" && this.hls) {
         this.hls.subtitleTrack = entry.index;
       } else if (textTracks[entry.index]) {
-        textTracks[entry.index].mode = "showing";
+        var track = textTracks[entry.index];
+        track.mode = "hidden";
+        this.subtitleTrack = track;
+        track.oncuechange = function () {
+          self.paintCues();
+        };
+        self.paintCues();
       }
       this.subtitleIndex = entryIndex;
       this.updateSubsLabel();
@@ -504,6 +560,10 @@
 
     openMenu: function (kind) {
       var self = this;
+      if (kind === "subtitles" && !this.subtitles.length) {
+        Toast.show(I18N.t("player.noSubs"));
+        return;
+      }
       this.menu = { kind: kind, items: [] };
       if (kind === "quality") {
         this.menu.items.push({
@@ -584,6 +644,13 @@
       this.ui = "menu";
       this.focusIndex = selectedIndex;
       this.focusItems = U.$$(".player-menu-item", this.refs.menuList);
+      /* A pointer click is the same choice as OK on the remote. */
+      this.focusItems.forEach(function (item, index) {
+        item.addEventListener("click", function () {
+          self.focusIndex = index;
+          self.chooseMenuItem();
+        });
+      });
       this.paintFocus();
       this.root.classList.add("is-ui");
       this.cancelHide();
@@ -608,13 +675,15 @@
     /* --------------------------------------------------------------- focus */
 
     setBarFocus: function (index) {
+      /* Only the controls that do something for this source are focusable. */
+      var live = this.type === "channel";
       this.focusItems = [
-        this.refs.play,
-        U.$("#ctlBack10"),
-        U.$("#ctlFwd10"),
-        this.refs.quality,
-        this.refs.subs
+        this.refs.play
       ];
+      if (!live) {
+        this.focusItems.push(U.$("#ctlBack10"), U.$("#ctlFwd10"));
+      }
+      this.focusItems.push(this.refs.quality, this.refs.subs);
       this.focusIndex = Math.max(0, Math.min(index, this.focusItems.length - 1));
       this.paintFocus();
     },
