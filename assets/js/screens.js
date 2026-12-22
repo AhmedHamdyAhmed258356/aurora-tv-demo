@@ -611,6 +611,131 @@
     };
   };
 
+
+  /* -------------------------------------------------------- server address */
+
+  Screens.server = function () {
+    var current = Api.mode === "live" ? Api.serverUrl : "";
+    var value = current;
+
+    function keys() {
+      return KEY_ROWS.map(function (row) {
+        return (
+          '<div class="kb-row">' +
+          row
+            .split("")
+            .map(function (letter) {
+              return (
+                '<button type="button" class="key" data-focusable data-focus-id="srv-' + letter + '" data-action="srv-key" data-key="' + letter + '">' + letter + "</button>"
+              );
+            })
+            .join("") +
+          "</div>"
+        );
+      }).join("");
+    }
+
+    var html =
+      '<div class="search server-setup">' +
+      '<div class="search-panel">' +
+      '<p class="section-label">' + esc(I18N.t("settings.server")) + "</p>" +
+      '<div class="search-query" id="serverValue"><span class="placeholder">http://localhost:8080</span><span class="caret"></span></div>' +
+      '<div class="keyboard">' + keys() +
+      '<div class="kb-row">' +
+      '<button type="button" class="key wide" data-focusable data-focus-id="srv-colon" data-action="srv-key" data-key=":">:</button>' +
+      '<button type="button" class="key wide" data-focusable data-focus-id="srv-slash" data-action="srv-key" data-key="/">/</button>' +
+      '<button type="button" class="key wide" data-focusable data-focus-id="srv-dot" data-action="srv-key" data-key=".">.</button>' +
+      '<button type="button" class="key wide" data-focusable data-focus-id="srv-del" data-action="srv-key" data-key="__del__">' + esc(I18N.t("search.delete")) + "</button>" +
+      "</div>" +
+      '<div class="kb-row">' +
+      '<button type="button" class="key wide" data-focusable data-focus-id="srv-clear" data-action="srv-key" data-key="__clear__">' + esc(I18N.t("search.clear")) + "</button>" +
+      '<button type="button" class="key wide key-accent" data-focusable data-focus-id="srv-save" data-action="srv-save">' + esc(I18N.t("common.save")) + "</button>" +
+      '<button type="button" class="key wide" data-focusable data-focus-id="srv-cancel" data-action="route" data-route="#/settings">' + esc(I18N.t("common.cancel")) + "</button>" +
+      "</div></div>" +
+      '<p class="search-hint" id="serverHint">' + esc(I18N.t("settings.serverHint")) + "</p>" +
+      "</div></div>";
+
+    return {
+      key: "server",
+      title: I18N.t("settings.server"),
+      sub: I18N.t("settings.serverHint"),
+      html: html,
+      mount: function (root) {
+        var valueEl = U.$("#serverValue", root);
+        var hintEl = U.$("#serverHint", root);
+
+        function paint() {
+          valueEl.innerHTML = value
+            ? U.esc(value) + '<span class="caret"></span>'
+            : '<span class="placeholder">http://localhost:8080</span><span class="caret"></span>';
+        }
+
+        function type(text) {
+          value += text;
+          paint();
+        }
+
+        function backspace() {
+          value = value.slice(0, -1);
+          paint();
+        }
+
+        root.addEventListener("click", function (event) {
+          var key = event.target.closest("[data-action='srv-key']");
+          if (key) {
+            var pressed = key.getAttribute("data-key");
+            if (pressed === "__del__") backspace();
+            else if (pressed === "__clear__") {
+              value = "";
+              paint();
+            } else type(pressed);
+            return;
+          }
+          var save = event.target.closest("[data-action='srv-save']");
+          if (save) {
+            var address = value.trim().replace(/\/+$/, "");
+            if (!address) {
+              hintEl.textContent = I18N.t("settings.serverEmpty");
+              return;
+            }
+            hintEl.textContent = I18N.t("settings.serverChecking");
+            Api.checkServer(address)
+              .then(function (ok) {
+                if (!ok) {
+                  hintEl.textContent = I18N.t("settings.serverUnreachable");
+                  return;
+                }
+                Api.setServerUrl(address);
+                Toast.show(I18N.t("settings.serverSaved"));
+                global.location.hash = "#/settings";
+                global.location.reload();
+              })
+              .catch(function () {
+                hintEl.textContent = I18N.t("settings.serverUnreachable");
+              });
+          }
+        });
+
+        function onText(event) {
+          if (Dialog.isOpen() || Player.isOpen()) return;
+          if (event.key === "Backspace") {
+            backspace();
+            event.preventDefault();
+          } else if (event.key.length === 1 && /[a-zA-Z0-9 :./-]/.test(event.key)) {
+            type(event.key);
+            event.preventDefault();
+          }
+        }
+        document.addEventListener("keydown", onText);
+        App.cleanup = function () {
+          document.removeEventListener("keydown", onText);
+        };
+
+        paint();
+      }
+    };
+  };
+
   /* ----------------------------------------------------------- favourites */
 
   Screens.favourites = function () {
@@ -682,10 +807,11 @@
       valueRow("set-quality", I18N.t("settings.quality"), I18N.t("settings.qualityHint"), quality, "quality") +
       valueRow("set-subs", I18N.t("settings.subtitles"), I18N.t("settings.subtitlesHint"), subs, "subs-pref") +
       '<p class="section-label">' + esc(I18N.t("settings.server")) + "</p>" +
-      '<div class="setting"><span><span class="setting-label">' + esc(I18N.t("settings.server")) + "</span>" +
+      '<button type="button" class="setting" data-focusable data-focus-id="set-server" data-action="edit-server">' +
+      '<span><span class="setting-label">' + esc(I18N.t("settings.server")) + "</span>" +
       '<span class="setting-hint">' + esc(I18N.t("settings.serverHint")) + "</span>" +
       '<span class="mono" style="display:block;margin-top:.45rem">' + esc(serverText) + "</span></span>" +
-      '<span class="setting-value is-static">' + esc(Api.mode === "live" ? I18N.t("settings.modeLive") : I18N.t("settings.modeDemo")) + "</span></div>" +
+      '<span class="setting-value"><span class="arrow">‹</span><span>' + esc(Api.mode === "live" ? I18N.t("settings.modeLive") : I18N.t("settings.modeDemo")) + '</span><span class="arrow">›</span></span></button>' +
       '<p class="section-label">' + esc(I18N.t("settings.storage")) + "</p>" +
       '<button type="button" class="setting" data-focusable data-focus-id="set-clear" data-action="clear-history">' +
       '<span><span class="setting-label">' + esc(I18N.t("settings.storage")) + "</span>" +
@@ -710,6 +836,25 @@
       mount: function (root) {
         if (root.getAttribute("data-settings-bound") === "true") return;
         root.setAttribute("data-settings-bound", "true");
+        /* OK on a value row advances it, so a viewer who presses OK instead of
+           an arrow still gets a result rather than nothing. */
+        root.addEventListener("click", function (event) {
+          var row = event.target.closest && event.target.closest(".setting");
+          if (!row) return;
+          var action = row.getAttribute("data-action");
+          if (action === "lang") {
+            App.setLanguage(I18N.lang === "ar" ? "en" : "ar");
+          } else if (action === "quality") {
+            var order = ["auto", "1080", "720", "480"];
+            var at = order.indexOf(Store.state.quality);
+            Store.setQuality(order[(at + 1) % order.length]);
+            App.rerender();
+          } else if (action === "subs-pref") {
+            Store.setSubtitles(Store.state.subtitles === "on" ? "off" : "on");
+            App.rerender();
+          }
+        });
+
         root.addEventListener("focus-adjust", function (event) {
           var row = event.target.closest(".setting");
           if (!row) return;

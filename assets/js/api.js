@@ -36,7 +36,8 @@
     init: function (config) {
       var self = this;
       this.config = config;
-      this.serverUrl = (config.serverUrl || "").replace(/\/$/, "");
+      var stored = U.storage.get("auroratv.server.v1", "");
+      this.serverUrl = String(stored || config.serverUrl || "").replace(/\/$/, "");
       this.mode = this.serverUrl ? "live" : "demo";
       this.token = U.storage.get(TOKEN_KEY, null);
 
@@ -376,6 +377,39 @@
       if (!this.data[resource]) this.data[resource] = [];
       return this.data[resource];
     }
+  };
+
+  /* The settings screen needs two small pieces of the live-server path: a
+     reachability check before an address is saved, and the save itself. */
+  Api.checkServer = function (url) {
+    var address = String(url || "").replace(/\/$/, "");
+    if (!address) return Promise.resolve(false);
+    var controller = global.AbortController ? new global.AbortController() : null;
+    var timer = global.setTimeout(function () {
+      if (controller) controller.abort();
+    }, 6000);
+    return fetch(address + "/api/health", controller ? { signal: controller.signal } : {})
+      .then(function (res) {
+        global.clearTimeout(timer);
+        if (!res.ok) return false;
+        return res.json().then(function (body) {
+          return !!(body && body.ok !== false);
+        }).catch(function () {
+          return true;
+        });
+      })
+      .catch(function () {
+        global.clearTimeout(timer);
+        return false;
+      });
+  };
+
+  Api.setServerUrl = function (url) {
+    var address = String(url || "").replace(/\/$/, "");
+    U.storage.set("auroratv.server.v1", address);
+    this.serverUrl = address;
+    this.mode = address ? "live" : "demo";
+    return address;
   };
 
   global.Api = Api;

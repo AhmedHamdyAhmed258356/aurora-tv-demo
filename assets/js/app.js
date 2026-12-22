@@ -166,6 +166,20 @@
       void host.offsetWidth;
       host.classList.add("is-entering");
 
+      var hintKeys = {
+        home: "hint.list",
+        live: "hint.list",
+        library: "hint.list",
+        favourites: "hint.list",
+        detail: "hint.list",
+        search: "hint.nav",
+        guide: "hint.guide",
+        settings: "hint.settings",
+        server: "hint.server"
+      };
+      var hintEl = U.$("#hintLine");
+      if (hintEl) hintEl.textContent = I18N.t(hintKeys[parsed.name] || "hint.list");
+
       U.$("#screenTitle").textContent = screen.title;
       U.$("#screenSub").textContent = screen.sub || "";
       document.title = "Aurora TV · " + screen.title;
@@ -219,6 +233,8 @@
       } else if (action === "clear-history") {
         Store.clearProgress();
         Toast.show(I18N.t("settings.cleared"));
+      } else if (action === "edit-server") {
+        this.go("#/server");
       } else if (action === "open-admin") {
         global.location.href = "admin.html";
       } else if (action === "retry-boot") {
