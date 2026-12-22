@@ -564,7 +564,14 @@
         track.oncuechange = function () {
           self.paintCues();
         };
+        /* The cue list arrives asynchronously; repaint when it does. */
+        track.addEventListener("load", function () {
+          self.paintCues();
+        });
         self.paintCues();
+        global.setTimeout(function () {
+          if (self.subtitleTrack === track) self.paintCues();
+        }, 300);
       }
       this.subtitleIndex = entryIndex;
       this.updateSubsLabel();
