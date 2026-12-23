@@ -90,6 +90,27 @@
 
     /* ---------------------------------------------------------------- demo */
 
+    /* One fetch with a deadline. A stalled request must not hold the app on
+       its boot screen: the viewer gets the bundled sample catalogue instead,
+       and the rail says so. */
+    fetchJson: function (url, timeoutMs) {
+      var controller = global.AbortController ? new global.AbortController() : null;
+      var timer = setTimeout(function () {
+        if (controller) controller.abort();
+      }, timeoutMs || 6000);
+      return fetch(url, { cache: "no-store", signal: controller ? controller.signal : undefined }).then(
+        function (response) {
+          clearTimeout(timer);
+          if (!response.ok) throw fail(response.status, "Could not load " + url);
+          return response.json();
+        },
+        function (error) {
+          clearTimeout(timer);
+          throw error;
+        }
+      );
+    },
+
     loadDemo: function () {
       var self = this;
       var saved = U.storage.get(DATASET_KEY, null);
@@ -97,14 +118,16 @@
         self.data = saved.data;
         return Promise.resolve(self.data);
       }
-      return fetch(self.config.catalogPath)
-        .then(function (response) {
-          if (!response.ok) throw fail(response.status, "Catalog not found");
-          return response.json();
-        })
+      return this.fetchJson(self.config.catalogPath, 6000)
         .then(function (catalog) {
           self.data = Dataset.build(catalog, new Date());
           U.storage.set(DATASET_KEY, { builtAt: self.data.builtAt, data: self.data });
+          return self.data;
+        })
+        .catch(function () {
+          /* Offline, stalled or blocked: boot on the bundled catalogue. */
+          self.data = Dataset.build(Dataset.fallback(), new Date());
+          self.fallbackUsed = true;
           return self.data;
         });
     },

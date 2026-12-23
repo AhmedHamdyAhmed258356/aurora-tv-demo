@@ -110,6 +110,7 @@
       "settings.serverHint": "Every channel, film and programme is read from this address.",
       "settings.mode": "Data source",
       "settings.modeDemo": "Bundled demo dataset",
+      "settings.modeFallback": "Bundled sample (offline)",
       "settings.modeLive": "Live server",
       "settings.storage": "Watch history",
       "settings.storageHint": "Clears resume points and progress on this TV.",

@@ -91,8 +91,83 @@
     return { now: nowItem, next: nextItem };
   }
 
+
+  /* A catalogue small enough to live inside the bundle. If the network never
+     answers - a stalled CDN, a locked-down network, a server that is down -
+     the app still boots with this instead of sitting on the boot screen. */
+  var FALLBACK_CATALOG = {
+    server: { name: "Aurora TV", version: "1.0.0", apiVersion: "1", languages: ["en", "ar"] },
+    categories: [
+      { id: "movies", name: { en: "Films", ar: "أفلام" } },
+      { id: "animation", name: { en: "Animation", ar: "رسوم متحركة" } }
+    ],
+    channels: [
+      {
+        id: "ch-101",
+        number: 101,
+        name: { en: "Aurora Cinema", ar: "أورورا سينما" },
+        logoText: "AC",
+        color: "#b3261e",
+        category: "movies",
+        language: "en",
+        enabled: true,
+        description: { en: "Feature films back to back.", ar: "أفلام متتابعة." },
+        stream: { hls: "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8" }
+      },
+      {
+        id: "ch-102",
+        number: 102,
+        name: { en: "Aurora Animation", ar: "أورورا أنيميشن" },
+        logoText: "AA",
+        color: "#f4a300",
+        category: "animation",
+        language: "en",
+        enabled: true,
+        description: { en: "Animation for all ages.", ar: "رسوم متحركة لكل الأعمار." },
+        stream: { hls: "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8" }
+      }
+    ],
+    videos: [
+      {
+        id: "v-big-buck-bunny",
+        title: { en: "Big Buck Bunny", ar: "الأرنب الكبير" },
+        category: "animation",
+        year: 2008,
+        durationSec: 634,
+        rating: "G",
+        poster: "assets/img/poster-big-buck-bunny.jpg",
+        backdrop: "assets/img/backdrop-big-buck-bunny.jpg",
+        featured: true,
+        enabled: true,
+        description: {
+          en: "Blender's open animation short: a gentle rabbit deals with three rodents.",
+          ar: "فيلم رسوم متحركة مفتوح من بلندر."
+        },
+        stream: { hls: "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8" },
+        subtitles: [
+          { lang: "en", label: { en: "English (scene description)", ar: "الإنجليزية (وصف المشهد)" }, src: "assets/subs/big-buck-bunny.en.vtt" },
+          { lang: "ar", label: { en: "Arabic (scene description)", ar: "العربية (وصف المشهد)" }, src: "assets/subs/big-buck-bunny.ar.vtt" }
+        ]
+      }
+    ],
+    epgTemplates: {
+      "ch-101": [
+        { title: { en: "Big Buck Bunny", ar: "الأرنب الكبير" }, minutes: 120, rating: "G", desc: { en: "Animation, 2008.", ar: "رسوم متحركة، ٢٠٠٨." } },
+        { title: { en: "Coming up", ar: "التالي" }, minutes: 5, rating: "PG", desc: { en: "What is on next.", ar: "ما يُعرض بعد قليل." } }
+      ],
+      "ch-102": [
+        { title: { en: "Big Buck Bunny", ar: "الأرنب الكبير" }, minutes: 115, rating: "G", desc: { en: "Animation, 2008.", ar: "رسوم متحركة، ٢٠٠٨." } },
+        { title: { en: "Station ident", ar: "فاصل القناة" }, minutes: 5, rating: "PG", desc: { en: "A minute of the channel's own.", ar: "دقيقة من إنتاج القناة." } }
+      ]
+    },
+    users: [{ id: "u-viewer", name: "Living Room", role: "viewer", enabled: true, pin: "1234", note: "Default TV profile" }]
+  };
+
   global.Dataset = {
     build: build,
+    fallback: function () {
+      return clone(FALLBACK_CATALOG);
+    },
     programmesFor: programmesFor,
     nowNext: nowNext,
     clone: clone

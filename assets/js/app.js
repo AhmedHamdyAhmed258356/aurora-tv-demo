@@ -34,18 +34,53 @@
       this.paintRail();
       this.paintChrome();
 
+      /* Nothing may leave the viewer on the boot screen. If the data source
+         has not answered in nine seconds, boot on the catalogue that ships
+         inside the bundle and say so in the rail. */
+      var settled = false;
+      var finishBoot = function () {
+        settled = true;
+        self.startClock();
+        self.paintChrome();
+        self.render();
+        var boot = U.$("#boot");
+        boot.classList.add("is-done");
+        setTimeout(function () {
+          boot.hidden = true;
+        }, 320);
+      };
+
+      var watchdog = setTimeout(function () {
+        if (settled) return;
+        settled = true;
+        try {
+          Api.data = Dataset.build(Dataset.fallback(), new Date());
+          Api.fallbackUsed = true;
+          finishBoot();
+        } catch (error) {
+          self.bootError(error);
+        }
+      }, 9000);
+
       Api.init(global.TV_CONFIG)
         .then(function () {
-          self.startClock();
-          self.render();
-          var boot = U.$("#boot");
-          boot.classList.add("is-done");
-          setTimeout(function () {
-            boot.hidden = true;
-          }, 320);
+          if (settled) return;
+          clearTimeout(watchdog);
+          finishBoot();
         })
         .catch(function (error) {
-          self.bootError(error);
+          if (settled) return;
+          clearTimeout(watchdog);
+          /* A broken data source still should not be a black screen: fall back
+             to the bundled catalogue and report the failure in the console. */
+          try {
+            Api.data = Dataset.build(Dataset.fallback(), new Date());
+            Api.fallbackUsed = true;
+            if (global.console) console.warn("Aurora TV: data source failed, using the bundled sample.", error);
+            finishBoot();
+          } catch (inner) {
+            self.bootError(error);
+          }
         });
 
       document.addEventListener("click", function (event) {
@@ -83,7 +118,11 @@
       if (status) status.classList.toggle("is-demo", Api.mode === "demo");
       var statusText = U.$("#railStatusText");
       if (statusText) {
-        statusText.textContent = Api.mode === "demo" ? I18N.t("settings.modeDemo") : I18N.t("settings.modeLive");
+        statusText.textContent = Api.fallbackUsed
+          ? I18N.t("settings.modeFallback")
+          : Api.mode === "demo"
+            ? I18N.t("settings.modeDemo")
+            : I18N.t("settings.modeLive");
       }
       var version = U.$("#railVersion");
       if (version) version.textContent = "v" + global.TV_CONFIG.version;
